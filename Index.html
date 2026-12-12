@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rewalk — Sepatu Baru &amp; Thrift Terkurasi + Layanan Cuci Sepatu Profesional</title>
+  <meta name="description" content="Rewalk menyediakan sepatu baru dan thrift original terkurasi 100% legit check &amp; steril antibakteri, serta layanan cuci dan perawatan sepatu profesional (Fast Clean, Deep Clean, Unyellowing, Reglue &amp; Repaint).">
+  <link rel="icon" type="image/png" href="Img/logo-rewalk.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/Style.css">
+</head>
+<body>
+
+  <!-- Bar Informasi Mode Demo (otomatis tersembunyi jika APPS_SCRIPT_URL sudah terhubung) -->
+  <div id="demoBar" class="demo-bar" hidden>
+    <div class="container demo-bar-inner">
+      <div class="demo-bar-text">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span id="demoBarMsg">Mode Pratinjau Lokal aktif — isi konstanta <code>APPS_SCRIPT_URL</code> di <code>Index.html</code> untuk sinkronisasi live dengan Google Sheets &amp; Google Drive.</span>
+      </div>
+      <button type="button" class="demo-bar-close" id="closeDemoBar" aria-label="Tutup pemberitahuan">Tutup</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       HEADER & NAVIGASI
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand" aria-label="Rewalk Beranda">
+        <img src="Img/logo-rewalk.png" alt="Logo resmi Rewalk" class="brand-logo" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">Rewalk</span>
+          <span class="brand-tag">Sneakers &amp; Shoe Care</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="siteNav"
+        aria-label="Buka menu navigasi">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+        <a href="#katalog" class="nav-link">Katalog</a>
+        <a href="#layanan" class="nav-link">Cuci Sepatu</a>
+        <a href="#booking" class="nav-link">Booking</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#booking" class="btn btn-primary btn-sm nav-cta">Booking Cuci</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-cyan">Curated Sneakers &amp; Pro Shoe Care</span>
+          <h1 class="hero-title">
+            Sepatu Baru &amp; Thrift Terkurasi, Plus <span>Perawatan Cuci Sepatu</span> Profesional.
+          </h1>
+          <p class="hero-desc">
+            Temukan koleksi sepatu baru dan thrift original yang sudah lolos legit check serta sterilisasi antibakteri, atau kembalikan kilau sepatu kesayanganmu dengan treatment shoe care Rewalk.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#katalog" class="btn btn-primary">Lihat Katalog</a>
+            <a href="#booking" class="btn btn-outline-light">Booking Cuci</a>
+          </div>
+
+          <div class="hero-pillars">
+            <div class="pillar-item">
+              <span class="pillar-icon" aria-hidden="true">✓</span>
+              <span>100% Legit Check Original</span>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-icon" aria-hidden="true">✦</span>
+              <span>Sterilisasi Antibakteri</span>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-icon" aria-hidden="true">↺</span>
+              <span>Garansi Cuci Ulang</span>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-icon" aria-hidden="true">⇄</span>
+              <span>Gratis Ongkir 3–5 km</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Ringkasan layanan Rewalk">
+          <div class="hero-card-visual">
+            <img src="Img/logo-rewalk.png" alt="Ilustrasi logo Rewalk — sepatu bersih dan tetesan air" width="128" height="128">
+            <h2>Langkah Baru, Sepatu Selalu Terjaga</h2>
+            <p>Jual beli sepatu terkurasi &amp; workshop cuci sepatu tepercaya.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-val" id="statAvailable">-</span>
+              <span class="stat-label">Stok Tersedia</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="statSold">-</span>
+              <span class="stat-label">Arsip Terjual</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val">20K</span>
+              <span class="stat-label">Cuci Mulai Rp</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         KATALOG SEPATU (BARU & THRIFT)
+         ==================================================================== -->
+    <section class="section" id="katalog">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Katalog Rewalk</span>
+          <h2 class="section-title">Sepatu Baru &amp; Thrift Pilihan</h2>
+          <p class="section-subtitle">
+            Setiap pasang sepatu thrift telah melalui pengecekan keaslian (legit check), pembersihan menyeluruh, dan sterilisasi antibakteri. Item yang sudah laku otomatis tersimpan di filter Arsip Terjual.
+          </p>
+        </div>
+
+        <!-- Panel Filter -->
+        <div class="filter-panel" aria-label="Filter katalog sepatu">
+          <div class="filter-tabs-row">
+            <div class="segmented-group" role="group" aria-label="Filter kondisi sepatu">
+              <span class="segmented-label">Kondisi:</span>
+              <button type="button" class="chip-btn is-active" data-filter-kondisi="Semua">Semua</button>
+              <button type="button" class="chip-btn" data-filter-kondisi="Baru">Baru</button>
+              <button type="button" class="chip-btn" data-filter-kondisi="Thrift">Thrift</button>
+            </div>
+
+            <div class="segmented-group" role="group" aria-label="Filter status ketersediaan">
+              <span class="segmented-label">Status:</span>
+              <button type="button" class="chip-btn is-active" data-filter-status="Tersedia">Tersedia</button>
+              <button type="button" class="chip-btn" data-filter-status="Terjual">Arsip Terjual</button>
+              <button type="button" class="chip-btn" data-filter-status="Semua">Semua</button>
+            </div>
+          </div>
+
+          <div class="filter-inputs-grid">
+            <div class="field">
+              <label for="searchInput">Cari Merek, Nama, atau Kode</label>
+              <input type="search" id="searchInput" class="input" placeholder="Contoh: Nike, Samba, New Balance, RWK-...">
+            </div>
+
+            <div class="field">
+              <label for="sizeFilter">Ukuran (EU)</label>
+              <select id="sizeFilter" class="select">
+                <option value="Semua">Semua Ukuran</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="maxPriceInput">Harga Maksimal (Rp)</label>
+              <input type="number" id="maxPriceInput" class="input" min="0" step="50000" placeholder="Contoh: 800000">
+            </div>
+
+            <div>
+              <button type="button" id="resetFiltersBtn" class="btn btn-outline btn-block">Reset Filter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="catalogCount">Memuat katalog sepatu...</span>
+          <button type="button" id="refreshCatalogBtn" class="btn btn-outline btn-sm">Muat Ulang Data</button>
+        </div>
+
+        <div id="catalogGrid" class="catalog-grid" aria-live="polite">
+          <!-- Diisi dinamis oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DAFTAR LAYANAN & HARGA CUCI + PANDUAN BAHAN
+         ==================================================================== -->
+    <section class="section section-alt" id="layanan">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Shoe Care Treatment</span>
+          <h2 class="section-title">Layanan &amp; Daftar Harga Cuci Sepatu</h2>
+          <p class="section-subtitle">
+            Menggunakan sabun khusus shoe care ber-pH seimbang, sikat sesuai tekstur bahan, serta sterilisasi antibakteri yang aman untuk sepatu harian hingga koleksi langka.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3 class="price-name">Fast Clean</h3>
+            <div class="price-amount">Rp 20.000</div>
+            <div class="price-eta">Estimasi: 1 hari kerja</div>
+            <ul class="price-features">
+              <li>Pembersihan bagian upper &amp; midsole</li>
+              <li>Deodorizer &amp; spray antibakteri</li>
+              <li>Cocok untuk kotoran debu ringan &amp; pemakaian harian</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-block select-package-btn" data-package="Fast Clean">Pilih Fast Clean</button>
+          </article>
+
+          <article class="price-card is-popular">
+            <span class="popular-tag">Favorit</span>
+            <h3 class="price-name">Deep Clean</h3>
+            <div class="price-amount">Rp 35.000</div>
+            <div class="price-eta">Estimasi: 2–3 hari kerja</div>
+            <ul class="price-features">
+              <li>Cuci menyeluruh upper, midsole, outsole, insole &amp; tali</li>
+              <li>Penghilangan noda membandel sesuai karakter bahan</li>
+              <li>Sterilisasi antibakteri &amp; anti-jamur</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-block select-package-btn" data-package="Deep Clean">Pilih Deep Clean</button>
+          </article>
+
+          <article class="price-card">
+            <h3 class="price-name">Unyellowing</h3>
+            <div class="price-amount">Rp 50.000</div>
+            <div class="price-eta">Estimasi: 3–4 hari kerja</div>
+            <ul class="price-features">
+              <li>Perawatan khusus menghilangkan oksidasi kuning midsole/outsole</li>
+              <li>Sudah termasuk pembersihan dasar area sol</li>
+              <li>Mengembalikan warna putih/icy sole agar tampak segar</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-block select-package-btn" data-package="Unyellowing">Pilih Unyellowing</button>
+          </article>
+
+          <article class="price-card">
+            <h3 class="price-name">Reglue &amp; Repaint</h3>
+            <div class="price-amount">Sesuai kondisi</div>
+            <div class="price-eta">Estimasi: 4–7 hari kerja</div>
+            <ul class="price-features">
+              <li>Pengeleman ulang sol mangap/lepas dengan lem grade sepatu</li>
+              <li>Pengecatan ulang warna pudar pada upper atau midsole</li>
+              <li>Konsultasi foto &amp; estimasi biaya transparan sebelum pengerjaan</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-block select-package-btn" data-package="Reglue & Repaint">Konsultasi &amp; Booking</button>
+          </article>
+        </div>
+
+        <!-- Panduan Kecocokan Bahan -->
+        <div class="materials-box">
+          <h3 class="materials-title">Panduan Kecocokan Bahan Sepatu</h3>
+          <p class="materials-sub">Setiap material ditangani dengan teknik, jenis sikat, dan cairan khusus agar tekstur tetap awet.</p>
+          <div class="materials-grid">
+            <div class="material-card">
+              <div class="material-head">
+                <h4>Kanvas</h4>
+                <span class="material-rec">Deep Clean</span>
+              </div>
+              <p>Sikat bulu sedang &amp; sabun netral untuk mengangkat noda serat kain tanpa melunturkan warna.</p>
+            </div>
+
+            <div class="material-card">
+              <div class="material-head">
+                <h4>Kulit</h4>
+                <span class="material-rec">Fast / Deep</span>
+              </div>
+              <p>Pembersihan lembut tanpa rendam air ditambah conditioning agar kulit tetap lentur dan tidak retak.</p>
+            </div>
+
+            <div class="material-card">
+              <div class="material-head">
+                <h4>Suede</h4>
+                <span class="material-rec">Dry / Deep</span>
+              </div>
+              <p>Teknik dry-brush &amp; eraser khusus suede/nubuck untuk menjaga bulu halus tetap lembut dan warna rata.</p>
+            </div>
+
+            <div class="material-card">
+              <div class="material-head">
+                <h4>Mesh</h4>
+                <span class="material-rec">Deep Clean</span>
+              </div>
+              <p>Busa aktif masuk ke pori-pori jaring dengan sikat lembut agar debu dalam terangkat tanpa merusak rajutan.</p>
+            </div>
+
+            <div class="material-card">
+              <div class="material-head">
+                <h4>Knit</h4>
+                <span class="material-rec">Soft Clean</span>
+              </div>
+              <p>Sikat bulu ekstra halus (hog hair/soft brush) searah serat rajut agar kain knit tidak berbulu atau melar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         GALERI BEFORE - AFTER INTERAKTIF
+         ==================================================================== -->
+    <section class="section" id="galeri">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Hasil Nyata Workshop</span>
+          <h2 class="section-title">Galeri Before – After Cuci Sepatu</h2>
+          <p class="section-subtitle">
+            Geser tuas di tengah (mendukung klik &amp; sentuhan layar ponsel) untuk membandingkan kondisi sepatu sebelum dan sesudah treatment di Rewalk.
+          </p>
+        </div>
+
+        <div class="ba-controls" role="tablist" aria-label="Pilih contoh hasil before after">
+          <button type="button" class="chip-btn is-active" data-ba-case="0" role="tab" aria-selected="true">Deep Clean — Kanvas &amp; Mesh</button>
+          <button type="button" class="chip-btn" data-ba-case="1" role="tab" aria-selected="false">Unyellowing — Midsole Oksidasi</button>
+          <button type="button" class="chip-btn" data-ba-case="2" role="tab" aria-selected="false">Suede Care &amp; Repaint</button>
+        </div>
+
+        <div class="ba-card">
+          <div class="ba-stage" id="baStage">
+            <div class="ba-layer ba-after">
+              <img id="baAfterImg" src="" alt="Kondisi sepatu sesudah dicuci di Rewalk">
+            </div>
+            <div class="ba-layer ba-before">
+              <img id="baBeforeImg" src="" alt="Kondisi sepatu sebelum dicuci di Rewalk">
+            </div>
+
+            <span class="ba-label ba-label-before">Before</span>
+            <span class="ba-label ba-label-after">After</span>
+
+            <div class="ba-divider" aria-hidden="true">
+              <div class="ba-handle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                  <polyline points="16 6 22 12 16 18"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <label for="baRange" class="sr-only">Geser perbandingan before dan after</label>
+            <input type="range" id="baRange" class="ba-range" min="0" max="100" value="50" aria-label="Slider perbandingan before dan after">
+          </div>
+
+          <div class="ba-caption">
+            <span id="baCaptionTitle"><strong>Deep Clean (Rp 35.000)</strong> — Noda lumpur, debu tebal, dan midsole kusam bersih menyeluruh.</span>
+            <span>Tips: Geser ke kiri atau kanan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BOOKING CUCI & CEK STATUS CUCIAN
+         ==================================================================== -->
+    <section class="section section-alt" id="booking">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Booking &amp; Tracking</span>
+          <h2 class="section-title">Booking Cuci &amp; Cek Status Nota</h2>
+          <p class="section-subtitle">
+            Data booking otomatis masuk ke sistem Antrean Cuci Rewalk dan langsung menghasilkan kode nota <strong>CLN-...</strong> untuk melacak progres cucianmu kapan saja.
+          </p>
+        </div>
+
+        <div class="booking-grid">
+          <!-- Form Booking -->
+          <div class="panel-card">
+            <h3>Form Booking Cuci Sepatu</h3>
+            <p class="panel-sub">Isi detail sepatu dan pilih metode serah terima yang paling nyaman.</p>
+
+            <form id="bookingForm" class="form-grid" novalidate>
+              <div class="form-grid two-col">
+                <div class="field">
+                  <label for="bkNama">Nama Lengkap *</label>
+                  <input type="text" id="bkNama" name="nama" class="input" required placeholder="Nama Anda">
+                </div>
+                <div class="field">
+                  <label for="bkWa">Nomor WhatsApp *</label>
+                  <input type="tel" id="bkWa" name="no_wa" class="input" required placeholder="0812xxxxxxxx">
+                </div>
+              </div>
+
+              <div class="form-grid two-col">
+                <div class="field">
+                  <label for="bkPaket">Pilihan Paket *</label>
+                  <select id="bkPaket" name="paket" class="select" required>
+                    <option value="Fast Clean">Fast Clean — Rp 20.000</option>
+                    <option value="Deep Clean" selected>Deep Clean — Rp 35.000</option>
+                    <option value="Unyellowing">Unyellowing — Rp 50.000</option>
+                    <option value="Reglue & Repaint">Reglue &amp; Repaint — Sesuai kondisi</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="bkBahan">Bahan Utama Sepatu *</label>
+                  <select id="bkBahan" name="bahan" class="select" required>
+                    <option value="Kanvas">Kanvas</option>
+                    <option value="Kulit">Kulit</option>
+                    <option value="Suede">Suede</option>
+                    <option value="Mesh">Mesh</option>
+                    <option value="Knit">Knit</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Metode Serah Terima *</label>
+                <div class="radio-cards">
+                  <label class="radio-card">
+                    <input type="radio" name="metode" value="Drop-off" checked>
+                    <span>
+                      <span class="radio-card-title">Drop-off Workshop</span>
+                      <span class="radio-card-desc">Antar langsung ke workshop Rewalk pada jam operasional.</span>
+                    </span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="metode" value="Pickup-Delivery (Gratis Ongkir 3-5 km)">
+                    <span>
+                      <span class="radio-card-title">Pickup-Delivery</span>
+                      <span class="radio-card-desc">Gratis ongkir radius 3–5 km dari workshop Rewalk.</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="bookingError" class="alert-inline is-error" hidden></div>
+
+              <button type="submit" id="bookingSubmitBtn" class="btn btn-navy btn-block">
+                Kirim Booking &amp; Dapatkan Kode Nota
+              </button>
+            </form>
+
+            <div id="notaResult" class="nota-result" hidden aria-live="polite">
+              <strong>Booking berhasil tercatat di Antrean Cuci!</strong>
+              <p style="margin: 4px 0 0; font-size: 0.86rem;">Simpan kode nota berikut untuk mengecek progres cucian Anda:</p>
+              <div class="nota-code-box">
+                <span class="nota-code" id="notaCodeText">CLN-000000</span>
+                <button type="button" class="btn btn-outline btn-sm" id="copyNotaBtn">Salin Kode</button>
+              </div>
+              <a id="bookingWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm btn-block">
+                Konfirmasi &amp; Kirim Alamat via WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Cek Status Cucian -->
+          <div class="panel-card">
+            <h3>Cek Status Cucian</h3>
+            <p class="panel-sub">Masukkan kode nota (format <strong>CLN-...</strong>) untuk melihat status terbaru dari antrean workshop.</p>
+
+            <form id="trackForm" class="track-form">
+              <label for="trackNotaInput" class="sr-only">Kode Nota Cucian</label>
+              <input type="text" id="trackNotaInput" class="input" placeholder="Contoh: CLN-261212-101" required>
+              <button type="submit" id="trackSubmitBtn" class="btn btn-primary">Cek Status</button>
+            </form>
+
+            <div id="trackError" class="alert-inline is-error" hidden></div>
+
+            <div id="trackResult" class="track-result" hidden aria-live="polite">
+              <div class="track-header">
+                <div>
+                  <span style="font-size: 0.74rem; color: var(--text-soft); display: block;">Kode Nota</span>
+                  <strong id="trKode" style="font-size: 1.05rem; color: var(--navy);">CLN-...</strong>
+                </div>
+                <span id="trStatusBadge" class="badge badge-baru">Menunggu</span>
+              </div>
+
+              <div class="track-steps" id="trSteps" aria-label="Tahapan cucian">
+                <div class="track-step"><div class="track-step-bar"></div>Diterima</div>
+                <div class="track-step"><div class="track-step-bar"></div>Dicuci</div>
+                <div class="track-step"><div class="track-step-bar"></div>QC &amp; Steril</div>
+                <div class="track-step"><div class="track-step-bar"></div>Siap/Selesai</div>
+              </div>
+
+              <dl class="track-details">
+                <div><dt>Nama Pelanggan</dt><dd id="trNama">-</dd></div>
+                <div><dt>Paket Layanan</dt><dd id="trPaket">-</dd></div>
+                <div><dt>Bahan Sepatu</dt><dd id="trBahan">-</dd></div>
+                <div><dt>Serah Terima</dt><dd id="trMetode">-</dd></div>
+                <div><dt>Tanggal Booking</dt><dd id="trCreated">-</dd></div>
+              </dl>
+            </div>
+
+            <div class="info-note">
+              <strong>Gratis Ongkir Pickup-Delivery:</strong> Berlaku untuk jarak 3–5 km dari lokasi workshop Rewalk. Di luar radius tersebut dikenakan ongkir hemat sesuai jarak kurir lokal.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROMO, LOYALITAS & FAQ
+         ==================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Keuntungan &amp; Jaminan</span>
+          <h2 class="section-title">Promo, Program Loyalitas &amp; FAQ</h2>
+          <p class="section-subtitle">
+            Belanja sepatu dan rawat koleksi lebih hemat dengan kartu loyalitas, promo bundling, serta perlindungan garansi penuh dari Rewalk.
+          </p>
+        </div>
+
+        <div class="promo-grid">
+          <article class="promo-card promo-card-highlight">
+            <span class="badge badge-cyan">Kartu Loyalitas Rewalk</span>
+            <h3>Gratis 1x Fast Clean Setelah 5x Cuci</h3>
+            <p>Kumpulkan stempel digital atau kartu loyalitas setiap transaksi cuci sepatu (paket apa saja). Cuci ke-6 langsung dapat Fast Clean gratis!</p>
+            <div class="loyalty-stamps" aria-label="Ilustrasi 5 stempel cuci dan 1 gratis Fast Clean">
+              <span class="stamp">1</span>
+              <span class="stamp">2</span>
+              <span class="stamp">3</span>
+              <span class="stamp">4</span>
+              <span class="stamp">5</span>
+              <span class="stamp is-free">FREE</span>
+            </div>
+          </article>
+
+          <article class="promo-card">
+            <span class="badge badge-baru">Promo Bundling</span>
+            <h3>Beli Sepatu + Cuci Sepatu Lebih Hemat</h3>
+            <p>Setiap pembelian sepatu Baru atau Thrift di katalog Rewalk berhak mendapatkan potongan khusus 25% untuk paket Deep Clean atau Unyellowing sepatu pribadimu.</p>
+          </article>
+
+          <article class="promo-card">
+            <span class="badge badge-tersedia">Jaminan Kualitas</span>
+            <h3>Garansi Cuci Ulang &amp; 100% Legit Check</h3>
+            <p>Hasil cuci belum bersih maksimal? Klaim garansi cuci ulang gratis dalam 2x24 jam. Belanja sepatu tidak orisinal atau tidak sesuai deskripsi? Garansi retur 100% uang kembali.</p>
+          </article>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Berapa lama estimasi pengerjaan masing-masing paket cuci sepatu?</summary>
+            <div class="faq-answer">
+              Estimasi pengerjaan kami: <strong>Fast Clean</strong> 1 hari kerja, <strong>Deep Clean</strong> 2–3 hari kerja, <strong>Unyellowing</strong> 3–4 hari kerja, dan <strong>Reglue &amp; Repaint</strong> 4–7 hari kerja tergantung tingkat kesulitan serta cuaca pengeringan alami (tanpa panas berlebih yang merusak lem sepatu).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Bagaimana syarat klaim garansi cuci ulang di Rewalk?</summary>
+            <div class="faq-answer">
+              Jika setelah pengambilan masih terdapat noda yang seharusnya bisa terangkat atau hasil belum rapi sesuai standar paket, cukup tunjukkan nota <strong>CLN-...</strong> maksimal <strong>2x24 jam</strong> sejak sepatu diterima dan sebelum sepatu dipakai kembali. Tim kami akan mencuci ulang secara gratis.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Bagaimana aturan retur jika sepatu yang dibeli tidak sesuai deskripsi atau tidak orisinal?</summary>
+            <div class="faq-answer">
+              Semua sepatu baru &amp; thrift di Rewalk melalui proses legit check ketat sebelum dipajang. Namun apabila barang yang Anda terima terbukti tidak orisinal atau kondisinya tidak sesuai foto/deskripsi, Anda dapat mengajukan retur penuh (pengembalian dana 100% atau tukar barang) dalam <strong>3x24 jam</strong> setelah paket diterima dengan menyertakan video unboxing tanpa jeda.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Apakah sepatu thrift di Rewalk aman dan higienis untuk langsung dipakai?</summary>
+            <div class="faq-answer">
+              Ya. Setiap pasang sepatu thrift dicuci menyeluruh (deep clean), dikeringkan dengan sirkulasi udara terkontrol, dan disterilisasi menggunakan cairan antibakteri serta penghilang bau sebelum difoto dan disimpan di rak tertutup.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Bagaimana ketentuan Pickup-Delivery gratis ongkir radius 3–5 km?</summary>
+            <div class="faq-answer">
+              Pilih metode <strong>Pickup-Delivery</strong> saat mengisi form booking, lalu konfirmasi titik lokasi melalui WhatsApp. Kurir Rewalk akan menjemput dan mengantarkan kembali sepatumu secara gratis untuk jarak 3–5 km dari workshop.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="Img/logo-rewalk.png" alt="Logo Rewalk di footer" width="48" height="48">
+            <span class="footer-brand-name">Rewalk</span>
+          </div>
+          <p style="margin: 0 0 14px; font-size: 0.88rem;">
+            Penjualan sepatu baru &amp; thrift original terkurasi serta layanan cuci &amp; perawatan sepatu profesional.
+          </p>
+          <button type="button" id="openAdminBtn" class="btn btn-outline-light btn-sm">
+            Panel Admin
+          </button>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Kontak Resmi</h4>
+          <ul class="footer-links">
+            <li>Instagram: <a href="https://instagram.com/rewalk.store" target="_blank" rel="noopener noreferrer">@Rewalk.store</a></li>
+            <li>Email Akun IG: <a href="mailto:rewalk.id1@gmail.com">rewalk.id1@gmail.com</a></li>
+            <li>Admin &amp; Kerja Sama: <a href="mailto:rewalkofficial@gmail.com">rewalkofficial@gmail.com</a></li>
+            <li>WhatsApp Business: <a id="footerWaLink" href="#" target="_blank" rel="noopener noreferrer">0822-2595-6858</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Jam Operasional</h4>
+          <ul class="footer-links">
+            <li>Senin – Jumat: 09.00 – 20.00 WIB</li>
+            <li>Sabtu: 09.00 – 21.00 WIB</li>
+            <li>Minggu: 10.00 – 18.00 WIB</li>
+            <li style="color: #67e8f9;">Pickup–Delivery: 10.00 – 17.00 WIB</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Lokasi Workshop</h4>
+          <div class="map-card">
+            <div class="map-visual" role="img" aria-label="Peta area lokasi workshop Rewalk">
+              <span class="map-pin" aria-hidden="true">R</span>
+              <strong style="color: #ffffff; font-size: 0.86rem;">Workshop Rewalk Shoe Care</strong>
+              <span style="font-size: 0.74rem; color: #bae6fd;">Area Drop-off &amp; Gratis Pickup 3–5 km</span>
+            </div>
+            <a href="https://maps.google.com/?q=Rewalk+Shoe+Care" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm btn-block">
+              Buka Peta Lokasi Workshop
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> Rewalk. Seluruh hak cipta dilindungi.</span>
+        <span>Instagram @Rewalk.store &bull; rewalkofficial@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL DETAIL PRODUK (HINGGA 5 FOTO SUDUT SEPATU)
+       ====================================================================== -->
+  <div id="productModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">Detail Sepatu</h3>
+        <button type="button" class="modal-close" data-close-modal="productModal" aria-label="Tutup detail produk">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div>
+            <div class="gallery-main">
+              <img id="detailMainImg" src="" alt="Foto sudut sepatu">
+              <span id="detailAngleTag" class="gallery-angle-tag">Samping Luar (Utama)</span>
+              <button type="button" class="gallery-nav-btn gallery-prev" id="galleryPrevBtn" aria-label="Foto sebelumnya">&#8249;</button>
+              <button type="button" class="gallery-nav-btn gallery-next" id="galleryNextBtn" aria-label="Foto berikutnya">&#8250;</button>
+            </div>
+            <div id="detailThumbs" class="gallery-thumbs" aria-label="Thumbnail foto sudut sepatu"></div>
+          </div>
+
+          <div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;" id="detailBadges"></div>
+            <div style="font-size: 0.84rem; font-weight: 700; color: var(--text-soft);" id="detailBrand">MEREK</div>
+            <h2 style="margin: 2px 0 8px; font-size: 1.45rem; color: var(--navy); line-height: 1.25;" id="detailName">Nama Sepatu</h2>
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--cyan-dark); margin-bottom: 12px;" id="detailPrice">Rp 0</div>
+
+            <div class="detail-meta-grid">
+              <div class="detail-meta-box">
+                <span class="detail-meta-label">Kode Barang</span>
+                <span class="detail-meta-value" id="detailCode">-</span>
+              </div>
+              <div class="detail-meta-box">
+                <span class="detail-meta-label">Ukuran</span>
+                <span class="detail-meta-value" id="detailSize">-</span>
+              </div>
+              <div class="detail-meta-box">
+                <span class="detail-meta-label">Skor Kondisi</span>
+                <span class="detail-meta-value" id="detailScore">-</span>
+              </div>
+              <div class="detail-meta-box">
+                <span class="detail-meta-label">Status</span>
+                <span class="detail-meta-value" id="detailStatus">-</span>
+              </div>
+            </div>
+
+            <div class="legit-box">
+              <h4>✓ Catatan Legit Check &amp; Sterilisasi Antibakteri</h4>
+              <p id="detailNotes">-</p>
+            </div>
+
+            <a id="detailWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">
+              Pesan via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL LOGIN ADMIN (VERIFIKASI PIN DI SERVER APPS SCRIPT)
+       ====================================================================== -->
+  <div id="adminLoginModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="adminLoginTitle">Login Panel Admin</h3>
+        <button type="button" class="modal-close" data-close-modal="adminLoginModal" aria-label="Tutup modal login">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin: 0 0 14px; font-size: 0.88rem; color: var(--text-muted);">
+          Masukkan PIN Admin Rewalk. Verifikasi PIN dilakukan di server Google Apps Script (tidak disimpan terbuka di browser).
+        </p>
+
+        <div id="loginDemoHint" class="alert-inline is-info" hidden>
+          Mode Pratinjau Lokal: Karena <code>APPS_SCRIPT_URL</code> belum diisi, Anda dapat memasukkan PIN minimal 4 karakter untuk mencoba pratinjau UI Panel Admin.
+        </div>
+
+        <form id="adminLoginForm" class="form-grid">
+          <div class="field">
+            <label for="adminPinInput">PIN Admin</label>
+            <input type="password" id="adminPinInput" class="input" required autocomplete="current-password" placeholder="Masukkan PIN Admin">
+          </div>
+          <div id="adminLoginError" class="alert-inline is-error" hidden></div>
+          <button type="submit" id="adminLoginSubmit" class="btn btn-navy btn-block">Masuk Panel Admin</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL PANEL ADMIN (KELOLA STOK, TAMBAH STOK, ANTREAN CUCI)
+       ====================================================================== -->
+  <div id="adminPanelModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="adminPanelTitle">Panel Admin Rewalk</h3>
+          <span style="font-size: 0.78rem; color: var(--text-soft);" id="adminSyncLabel">Terhubung ke Google Sheets &amp; Google Drive</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" id="adminLogoutBtn" class="btn btn-outline btn-sm">Keluar</button>
+          <button type="button" class="modal-close" data-close-modal="adminPanelModal" aria-label="Tutup panel admin">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab-btn is-active" data-admin-tab="stock">Kelola Stok Sepatu</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="add">+ Tambah Stok Baru</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="queue">Antrean Cuci</button>
+        </div>
+
+        <!-- TAB 1: KELOLA STOK -->
+        <div class="admin-pane" id="adminPaneStock">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+            <input type="search" id="adminStockSearch" class="input" style="flex: 1 1 220px;" placeholder="Cari stok berdasarkan nama, merek, atau kode barang...">
+            <button type="button" id="adminReloadStockBtn" class="btn btn-outline btn-sm">Sinkronkan</button>
+          </div>
+          <div id="adminStockList" class="admin-stock-list"></div>
+        </div>
+
+        <!-- TAB 2: TAMBAH STOK BARU -->
+        <div class="admin-pane" id="adminPaneAdd" hidden>
+          <form id="addStockForm" class="form-grid">
+            <div class="form-grid two-col">
+              <div class="field">
+                <label for="addKode">Kode Barang (opsional — kosongkan untuk otomatis)</label>
+                <input type="text" id="addKode" class="input" placeholder="Contoh: RWK-2026-001">
+              </div>
+              <div class="field">
+                <label for="addMerek">Merek *</label>
+                <input type="text" id="addMerek" class="input" required placeholder="Contoh: Nike, Adidas, New Balance">
+              </div>
+            </div>
+
+            <div class="form-grid two-col">
+              <div class="field">
+                <label for="addNama">Nama / Model Sepatu *</label>
+                <input type="text" id="addNama" class="input" required placeholder="Contoh: Dunk Low Panda / Samba OG">
+              </div>
+              <div class="field">
+                <label for="addKondisi">Kondisi *</label>
+                <select id="addKondisi" class="select" required>
+                  <option value="Thrift">Thrift</option>
+                  <option value="Baru">Baru</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid two-col">
+              <div class="field">
+                <label for="addUkuran">Ukuran (EU) *</label>
+                <input type="text" id="addUkuran" class="input" required placeholder="Contoh: 42 atau 42.5">
+              </div>
+              <div class="field">
+                <label for="addHarga">Harga (Rp) *</label>
+                <input type="number" id="addHarga" class="input" required min="1000" step="1000" placeholder="Contoh: 650000">
+              </div>
+            </div>
+
+            <div class="form-grid two-col">
+              <div class="field">
+                <label for="addSkor">Skor Kondisi *</label>
+                <input type="text" id="addSkor" class="input" required placeholder="Contoh: 9/10 atau 10/10 BNIB" value="9/10">
+              </div>
+              <div class="field">
+                <label for="addStatus">Status Awal</label>
+                <select id="addStatus" class="select">
+                  <option value="Tersedia" selected>Tersedia</option>
+                  <option value="Terjual">Terjual</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="addCatatan">Catatan Legit Check &amp; Sterilisasi Antibakteri *</label>
+              <textarea id="addCatatan" class="textarea" required placeholder="Contoh: Lolos legit check tag &amp; jahitan. Sudah deep clean + sterilisasi antibakteri, insole mulus, minus pemakaian tipis di outsole."></textarea>
+            </div>
+
+            <div class="field">
+              <label>Unggah Foto Sepatu (Maksimal 5 Foto — JPG, PNG, WebP)</label>
+              <span style="font-size: 0.78rem; color: var(--text-soft);">
+                Foto otomatis dikompresi ke WebP melalui Canvas di browser sebelum diunggah ke Google Drive. Slot 1 otomatis menjadi <strong>foto_utama</strong> (sampul).
+              </span>
+              <div id="addPhotoSlotsGrid" class="photo-slots-grid"></div>
+            </div>
+
+            <div id="addStockError" class="alert-inline is-error" hidden></div>
+
+            <button type="submit" id="addStockSubmitBtn" class="btn btn-navy btn-block">
+              Simpan Stok ke Google Sheets &amp; Upload Foto ke Drive
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB 3: ANTREAN CUCI -->
+        <div class="admin-pane" id="adminPaneQueue" hidden>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+            <span style="font-size: 0.86rem; color: var(--text-muted);">Perbarui status cucian agar pelanggan dapat memantau progresnya via Cek Status Nota.</span>
+            <button type="button" id="adminReloadQueueBtn" class="btn btn-outline btn-sm">Muat Ulang Antrean</button>
+          </div>
+          <div id="adminQueueList" class="queue-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL EDIT FOTO PRODUK (GANTI, TAMBAH, HAPUS, UBAH URUTAN / SAMPUL)
+       ====================================================================== -->
+  <div id="editPhotoModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="editPhotoTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="editPhotoTitle">Edit Foto Produk</h3>
+          <span id="editPhotoSubtitle" style="font-size: 0.8rem; color: var(--text-soft);">-</span>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="editPhotoModal" aria-label="Tutup edit foto">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin: 0 0 12px; font-size: 0.86rem; color: var(--text-muted);">
+          Ganti slot foto tertentu, tambah foto baru (maks. 5), hapus foto, atau geser urutan foto. Slot pertama (<strong>Foto 1 / Sampul</strong>) akan disimpan sebagai <code>foto_utama</code>. Pratinjau langsung diperbarui sebelum Anda menekan tombol simpan.
+        </p>
+
+        <div id="editPhotoSlotsGrid" class="photo-slots-grid"></div>
+        <div id="editPhotoError" class="alert-inline is-error" style="margin-top: 12px;" hidden></div>
+
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="editPhotoModal">Batal</button>
+          <button type="button" id="savePhotoChangesBtn" class="btn btn-navy">Simpan Perubahan Foto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DIALOG KONFIRMASI (ARSIP TERJUAL & HAPUS PERMANEN)
+       ====================================================================== -->
+  <div id="confirmModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Konfirmasi Tindakan</h3>
+        <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="Tutup konfirmasi">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin: 0; font-size: 0.92rem; color: var(--text-muted);"></p>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-outline" id="confirmCancelBtn">Batal</button>
+          <button type="button" class="btn btn-danger" id="confirmOkBtn">Ya, Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ======================================================================
+       SELURUH LOGIKA JAVASCRIPT MURNI (VANILLA JS)
+       ====================================================================== -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* ====================================================================
+         1. KONFIGURASI UTAMA (UBAH SESUAI AKUN RESMI REWALK)
+         ==================================================================== */
+      const WHATSAPP_NUMBER = "6282225956858"; // Nomor WhatsApp Business resmi Rewalk (082225956858)
+      const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyXFeii11tZ3I1GvcPJ8e6vVO-pa35Yu7X4PZC0eTQG1AfAiiYAjAF_f2QWVdzwy6e7ow/exec";
+
+      const ANGLE_LABELS = [
+        "Samping Luar (Utama)",
+        "Samping Dalam",
+        "Tampak Depan",
+        "Tampak Belakang",
+        "Tapak Bawah"
+      ];
+
+      /* ====================================================================
+         2. STATE APLIKASI
+         ==================================================================== */
+      const state = {
+        isLiveMode: false,
+        products: [],
+        filters: {
+          kondisi: "Semua",
+          status: "Tersedia",
+          search: "",
+          ukuran: "Semua",
+          maxPrice: ""
+        },
+        activeProduct: null,
+        activePhotoIndex: 0,
+        adminPin: "",
+        adminAuthenticated: false,
+        addSlots: [null, null, null, null, null],
+        editProductCode: null,
+        editSlots: [null, null, null, null, null],
+        editRemovedUrls: [],
+        queueItems: [],
+        confirmCallback: null
+      };
+
+      /* ====================================================================
+         3. UTILITAS UMUM & FORMATTER
+         ==================================================================== */
+      const $ = (id) => document.getElementById(id);
+
+      function isConfiguredUrl() {
+        return (
+          typeof APPS_SCRIPT_URL === "string" &&
+          APPS_SCRIPT_URL.startsWith("https://script.google.com/") &&
+          !APPS_SCRIPT_URL.includes("GANTI_DENGAN_DEPLOYMENT_ID_ANDA")
+        );
+      }
+
+      function formatRupiah(value) {
+        const num = Number(value) || 0;
+        return "Rp " + num.toLocaleString("id-ID");
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(message, type = "info") {
+        const stack = $("toastStack");
+        const toast = document.createElement("div");
+        toast.className = `toast is-${type}`;
+        toast.textContent = message;
+        stack.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(8px)";
+          toast.style.transition = "all 0.2s ease";
+          setTimeout(() => toast.remove(), 220);
+        }, 3600);
+      }
+
+      function openModal(id) {
+        const modal = $(id);
+        if (!modal) return;
+        modal.hidden = false;
+        document.body.classList.add("modal-open");
+      }
+
+      function closeModal(id) {
+        const modal = $(id);
+        if (!modal) return;
+        modal.hidden = true;
+        const anyOpen = document.querySelector(".modal-backdrop:not([hidden])");
+        if (!anyOpen) document.body.classList.remove("modal-open");
+      }
+
+      function getProductPhotos(product) {
+        return [
+          product.foto_utama,
+          product.foto_2,
+          product.foto_3,
+          product.foto_4,
+          product.foto_5
+        ].map((u) => (u || "").trim());
+      }
+
+      function buildWhatsAppUrl(message) {
+        const cleanNum = String(WHATSAPP_NUMBER).replace(/\D/g, "");
+        return `https://wa.me/${cleanNum}?text=${encodeURIComponent(message)}`;
+      }
+
+      function generateClientCode(prefix) {
+        const now = new Date();
+        const yy = String(now.getFullYear()).slice(-2);
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        const rand = Math.floor(100 + Math.random() * 900);
+        return `${prefix}-${yy}${mm}${dd}-${rand}`;
+      }
+
+      /* ====================================================================
+         4. GENERATOR ILUSTRASI SVG (BEFORE–AFTER & PRATINJAU DEMO OFFLINE)
+         ==================================================================== */
+      function svgToDataUri(svgString) {
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgString.trim());
+      }
+
+      function createShoePreviewSvg({ bg1, bg2, upper, accent, sole, label, angle }) {
+        const angleBadge = angle || "Samping Luar";
+        const bodyGraphic =
+          angle === "Tapak Bawah"
+            ? `<rect x="130" y="95" width="340" height="210" rx="95" fill="${sole}" stroke="${upper}" stroke-width="10"/>
+               <path d="M180 140 H420 M170 180 H430 M170 220 H430 M190 260 H410" stroke="${accent}" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 14"/>`
+            : angle === "Tampak Depan"
+            ? `<path d="M190 275 C190 175 235 120 300 120 C365 120 410 175 410 275 Z" fill="${upper}"/>
+               <path d="M235 170 H365 M245 198 H355 M255 226 H345" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+               <rect x="175" y="270" width="250" height="36" rx="18" fill="${sole}" stroke="#0c2340" stroke-width="5"/>`
+            : angle === "Tampak Belakang"
+            ? `<path d="M210 275 L228 128 C252 114 348 114 372 128 L390 275 Z" fill="${upper}"/>
+               <rect x="268" y="136" width="64" height="36" rx="10" fill="${accent}"/>
+               <rect x="195" y="270" width="210" height="36" rx="16" fill="${sole}" stroke="#0c2340" stroke-width="5"/>`
+            : `<g transform="${angle === "Samping Dalam" ? "translate(600,0) scale(-1,1)" : ""}">
+                 <ellipse cx="300" cy="316" rx="185" ry="20" fill="rgba(12,35,64,0.16)"/>
+                 <path d="M122 252 L145 154 C162 146 184 158 202 182 C236 188 274 166 300 146 C318 140 342 156 364 186 C406 202 456 210 474 238 C482 252 478 268 466 276 L130 276 C120 270 118 260 122 252 Z" fill="${upper}"/>
+                 <path d="M196 226 L262 182 L322 246 L236 254 Z" fill="${accent}"/>
+                 <path d="M286 164 L322 178 M306 182 L342 196 M326 200 L362 214" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+                 <path d="M118 272 H478 C484 294 470 308 446 308 H144 C122 308 112 292 118 272 Z" fill="${sole}" stroke="#0c2340" stroke-width="5"/>
+                 <rect x="172" y="284" width="62" height="12" rx="6" fill="${accent}"/>
+               </g>`;
+
+        return svgToDataUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${bg1}"/>
+                <stop offset="100%" stop-color="${bg2}"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="420" fill="url(#g)"/>
+            <circle cx="515" cy="70" r="95" fill="rgba(6,182,212,0.12)"/>
+            <circle cx="80" cy="360" r="80" fill="rgba(12,35,64,0.06)"/>
+            ${bodyGraphic}
+            <text x="28" y="366" font-family="sans-serif" font-size="18" font-weight="800" fill="#0c2340">${label}</text>
+            <text x="28" y="390" font-family="sans-serif" font-size="14" font-weight="600" fill="#0891b2">Sudut: ${angleBadge}</text>
+          </svg>
+        `);
+      }
+
+      function createBeforeAfterSvg({ variant, isAfter }) {
+        const palettes = [
+          {
+            // Deep Clean Kanvas & Mesh
+            bgBefore: "#e2e8f0",
+            bgAfter: "#ecfeff",
+            upperBefore: "#78716c",
+            upperAfter: "#0c2340",
+            panelBefore: "#a8a29e",
+            panelAfter: "#ffffff",
+            soleBefore: "#d6d3d1",
+            soleAfter: "#ffffff",
+            accent: "#06b6d4",
+            title: "Deep Clean — Kanvas & Mesh"
+          },
+          {
+            // Unyellowing Midsole
+            bgBefore: "#fef3c7",
+            bgAfter: "#f0f9ff",
+            upperBefore: "#334155",
+            upperAfter: "#0f172a",
+            panelBefore: "#cbd5e1",
+            panelAfter: "#f8fafc",
+            soleBefore: "#eab308",
+            soleAfter: "#ffffff",
+            accent: "#06b6d4",
+            title: "Unyellowing — Midsole Oksidasi"
+          },
+          {
+            // Suede Care & Repaint
+            bgBefore: "#e7e5e4",
+            bgAfter: "#ecfeff",
+            upperBefore: "#57534e",
+            upperAfter: "#1e3a5f",
+            panelBefore: "#94a3b8",
+            panelAfter: "#38bdf8",
+            soleBefore: "#d6d3d1",
+            soleAfter: "#f8fafc",
+            accent: "#0891b2",
+            title: "Suede Care & Repaint"
+          }
+        ];
+        const p = palettes[variant] || palettes[0];
+        const bg = isAfter ? p.bgAfter : p.bgBefore;
+        const upper = isAfter ? p.upperAfter : p.upperBefore;
+        const panel = isAfter ? p.panelAfter : p.panelBefore;
+        const sole = isAfter ? p.soleAfter : p.soleBefore;
+
+        const dirtOverlay = isAfter
+          ? `<g fill="#06b6d4">
+               <path d="M560 110 L568 134 L592 142 L568 150 L560 174 L552 150 L528 142 L552 134 Z"/>
+               <path d="M220 120 L225 135 L240 140 L225 145 L220 160 L215 145 L200 140 L215 135 Z" opacity="0.85"/>
+               <path d="M640 240 L644 252 L656 256 L644 260 L640 272 L636 260 L624 256 L636 252 Z" opacity="0.75"/>
+             </g>`
+          : `<g opacity="0.65">
+               <ellipse cx="265" cy="312" rx="48" ry="18" fill="#713f12"/>
+               <ellipse cx="455" cy="336" rx="68" ry="14" fill="#854d0e"/>
+               <circle cx="348" cy="272" r="24" fill="#57534e"/>
+               <circle cx="530" cy="296" r="28" fill="#78350f"/>
+               <path d="M210 344 Q280 330 340 352 T490 346 T610 352" stroke="#92400e" stroke-width="10" fill="none" stroke-linecap="round"/>
+               <path d="M310 218 L345 245 M485 268 L525 256" stroke="#44403c" stroke-width="6" stroke-linecap="round"/>
+             </g>`;
+
+        return svgToDataUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+            <rect width="800" height="500" fill="${bg}"/>
+            <rect x="0" y="388" width="800" height="112" fill="${isAfter ? "#cffafe" : "#cbd5e1"}" opacity="0.55"/>
+            <ellipse cx="400" cy="392" rx="265" ry="24" fill="rgba(12,35,64,0.18)"/>
+            <!-- Sneaker Illustration -->
+            <path d="M168 314 L198 184 C222 174 252 190 278 220 C324 228 378 198 416 172 C442 162 476 186 508 228 C564 250 632 260 656 298 C668 318 662 340 644 350 L176 350 C162 342 160 326 168 314 Z" fill="${upper}"/>
+            <path d="M276 286 L364 224 L450 314 L334 322 Z" fill="${panel}"/>
+            <path d="M510 236 C560 256 616 266 640 296 L526 306 Z" fill="${panel}" opacity="0.9"/>
+            <path d="M398 196 L448 214 M424 220 L474 238 M450 244 L500 262" stroke="${isAfter ? "#ffffff" : "#d6d3d1"}" stroke-width="11" stroke-linecap="round"/>
+            <path d="M158 342 H658 C668 372 646 392 612 392 H196 C164 392 150 370 158 342 Z" fill="${sole}" stroke="#0c2340" stroke-width="6"/>
+            <rect x="234" y="360" width="90" height="16" rx="8" fill="${isAfter ? p.accent : "#94a3b8"}"/>
+            ${dirtOverlay}
+          </svg>
+        `);
+      }
+
+      const BEFORE_AFTER_CASES = [
+        {
+          title: "Deep Clean (Rp 35.000)",
+          desc: "Noda lumpur, debu tebal, dan midsole kusam bersih menyeluruh hingga tali & insole.",
+          before: createBeforeAfterSvg({ variant: 0, isAfter: false }),
+          after: createBeforeAfterSvg({ variant: 0, isAfter: true })
+        },
+        {
+          title: "Unyellowing (Rp 50.000)",
+          desc: "Midsole karet yang menguning akibat oksidasi kembali cerah & bersih merata.",
+          before: createBeforeAfterSvg({ variant: 1, isAfter: false }),
+          after: createBeforeAfterSvg({ variant: 1, isAfter: true })
+        },
+        {
+          title: "Suede Care & Repaint (Sesuai Kondisi)",
+          desc: "Warna suede kusam dipulihkan kembali dengan tekstur bulu tetap lembut dan rapi.",
+          before: createBeforeAfterSvg({ variant: 2, isAfter: false }),
+          after: createBeforeAfterSvg({ variant: 2, isAfter: true })
+        }
+      ];
+
+      function buildDemoProducts() {
+        const make5 = (cfg) =>
+          ANGLE_LABELS.map((angle) => createShoePreviewSvg({ ...cfg, angle }));
+
+        const p1 = make5({ bg1: "#f1f5f9", bg2: "#e0f2fe", upper: "#0c2340", accent: "#06b6d4", sole: "#ffffff", label: "Nike Dunk Low" });
+        const p2 = make5({ bg1: "#f8fafc", bg2: "#cffafe", upper: "#1e293b", accent: "#0891b2", sole: "#f8fafc", label: "Adidas Samba OG" });
+        const p3 = make5({ bg1: "#f1f5f9", bg2: "#e2e8f0", upper: "#334155", accent: "#38bdf8", sole: "#ffffff", label: "New Balance 530" });
+        const p4 = make5({ bg1: "#f8fafc", bg2: "#dbeafe", upper: "#0f172a", accent: "#22d3ee", sole: "#f1f5f9", label: "Asics Gel-Kayano 14" });
+        const p5 = make5({ bg1: "#f1f5f9", bg2: "#fef3c7", upper: "#1e3a5f", accent: "#f59e0b", sole: "#ffffff", label: "Salomon XT-6" });
+
+        return [
+          {
+            kode_barang: "RWK-TH-001",
+            nama: "Dunk Low Retro Navy Cyan",
+            merek: "Nike",
+            kondisi: "Thrift",
+            ukuran: "42",
+            harga: 785000,
+            skor_kondisi: "9.2/10",
+            catatan: "Lolos legit check (size tag, box stitch, midsole). Sudah Deep Clean & sterilisasi antibakteri. Crease halus wajar, tapak masih tebal 92%.",
+            status: "Tersedia",
+            foto_utama: p1[0],
+            foto_2: p1[1],
+            foto_3: p1[2],
+            foto_4: p1[3],
+            foto_5: p1[4],
+            updated_at: "2026-12-10 10:30"
+          },
+          {
+            kode_barang: "RWK-NW-002",
+            nama: "Samba OG Cloud White",
+            merek: "Adidas",
+            kondisi: "Baru",
+            ukuran: "40",
+            harga: 1650000,
+            skor_kondisi: "10/10 BNIB",
+            catatan: "100% Original Brand New In Box (BNIB). Double check keaslian barcode & material suede toebox. Lengkap dengan box dan tag resmi.",
+            status: "Tersedia",
+            foto_utama: p2[0],
+            foto_2: p2[1],
+            foto_3: p2[2],
+            foto_4: p2[3],
+            foto_5: p2[4],
+            updated_at: "2026-12-11 14:15"
+          },
+          {
+            kode_barang: "RWK-TH-003",
+            nama: "530 Metallic Silver Navy",
+            merek: "New Balance",
+            kondisi: "Thrift",
+            ukuran: "41",
+            harga: 690000,
+            skor_kondisi: "9/10",
+            catatan: "Lolos legit check UV & jahitan insole. Sudah dicuci bersih menyeluruh + steril antibakteri. Mesh utuh tanpa sobek, outsole mantap.",
+            status: "Tersedia",
+            foto_utama: p3[0],
+            foto_2: p3[1],
+            foto_3: p3[2],
+            foto_4: p3[3],
+            foto_5: p3[4],
+            updated_at: "2026-12-11 16:40"
+          },
+          {
+            kode_barang: "RWK-NW-004",
+            nama: "Gel-Kayano 14 Cream Steel",
+            merek: "Asics",
+            kondisi: "Baru",
+            ukuran: "43",
+            harga: 2250000,
+            skor_kondisi: "10/10 BNIB",
+            catatan: "Baru 100% Original terverifikasi tim legit check Rewalk. Nyaman untuk daily walking & lari ringan, termasuk garansi keaslian penuh.",
+            status: "Tersedia",
+            foto_utama: p4[0],
+            foto_2: p4[1],
+            foto_3: p4[2],
+            foto_4: p4[3],
+            foto_5: p4[4],
+            updated_at: "2026-12-12 09:00"
+          },
+          {
+            kode_barang: "RWK-TH-005",
+            nama: "XT-6 Gore-Tex Midnight",
+            merek: "Salomon",
+            kondisi: "Thrift",
+            ukuran: "42",
+            harga: 1150000,
+            skor_kondisi: "9/10",
+            catatan: "Arsip terjual Rewalk. Lolos legit check Quicklace & Contagrip outsole, telah melalui sterilisasi antibakteri sebelum dikirim ke pembeli.",
+            status: "Terjual",
+            foto_utama: p5[0],
+            foto_2: p5[1],
+            foto_3: p5[2],
+            foto_4: p5[3],
+            foto_5: p5[4],
+            updated_at: "2026-12-08 18:20"
+          }
+        ];
+      }
+
+      const demoOrders = [
+        {
+          kode_nota: "CLN-261212-101",
+          nama: "Raka Pratama",
+          no_wa: "081234567890",
+          paket: "Deep Clean",
+          bahan: "Suede",
+          metode: "Pickup-Delivery (Gratis Ongkir 3-5 km)",
+          status: "Proses Cuci",
+          created_at: "2026-12-12 11:20"
+        }
+      ];
+
+      /* ====================================================================
+         5. API CLIENT (GOOGLE APPS SCRIPT WEB APP — GET & POST)
+         ==================================================================== */
+      async function apiGet(params) {
+        const url = new URL(APPS_SCRIPT_URL);
+        Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+        const res = await fetch(url.toString(), { method: "GET", redirect: "follow" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      }
+
+      async function apiPost(payload) {
+        // Menggunakan text/plain agar tidak memicu preflight CORS OPTIONS di Google Apps Script
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      }
+
+      /* ====================================================================
+         6. KOMPRESI FOTO DI BROWSER (CANVAS -> WEBP BASE64)
+         ==================================================================== */
+      function compressImageToWebP(file, maxDimension = 1200, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type.startsWith("image/")) {
+            reject(new Error("File harus berupa gambar JPG, PNG, atau WebP."));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Gagal membaca file gambar."));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Format gambar tidak dapat diproses."));
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxDimension || height > maxDimension) {
+                if (width >= height) {
+                  height = Math.round((height * maxDimension) / width);
+                  width = maxDimension;
+                } else {
+                  width = Math.round((width * maxDimension) / height);
+                  height = maxDimension;
+                }
+              }
+
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, width, height);
+
+              let mimeType = "image/webp";
+              let dataUrl = canvas.toDataURL(mimeType, quality);
+              // Fallback jika browser lama belum mendukung WebP encoding
+              if (!dataUrl.startsWith("data:image/webp")) {
+                mimeType = "image/jpeg";
+                dataUrl = canvas.toDataURL(mimeType, quality);
+              }
+
+              const base64 = dataUrl.split(",")[1];
+              const sizeKb = Math.max(1, Math.round((base64.length * 3) / 4 / 1024));
+              resolve({
+                preview: dataUrl,
+                base64,
+                mimeType,
+                sizeKb,
+                ext: mimeType === "image/webp" ? "webp" : "jpg"
+              });
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* ====================================================================
+         7. KATALOG SEPATU & MODAL DETAIL PRODUK
+         ==================================================================== */
+      function renderCatalogSkeleton() {
+        const grid = $("catalogGrid");
+        grid.innerHTML = Array.from({ length: 3 })
+          .map(
+            () => `
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-box" style="aspect-ratio: 4/3; margin-bottom: 12px;"></div>
+            <div class="skeleton-box" style="height: 14px; width: 45%; margin-bottom: 8px;"></div>
+            <div class="skeleton-box" style="height: 20px; width: 80%; margin-bottom: 12px;"></div>
+            <div class="skeleton-box" style="height: 36px; width: 100%;"></div>
+          </div>`
+          )
+          .join("");
+      }
+
+      function populateSizeFilter() {
+        const select = $("sizeFilter");
+        const current = select.value;
+        const sizes = new Set(["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"]);
+        state.products.forEach((p) => {
+          if (p.ukuran) sizes.add(String(p.ukuran).trim());
+        });
+        const sorted = Array.from(sizes).sort((a, b) => parseFloat(a) - parseFloat(b));
+        select.innerHTML =
+          `<option value="Semua">Semua Ukuran</option>` +
+          sorted.map((s) => `<option value="${escapeHtml(s)}">EU ${escapeHtml(s)}</option>`).join("");
+        if (sorted.includes(current)) select.value = current;
+      }
+
+      function updateHeroStats() {
+        const avail = state.products.filter((p) => (p.status || "").toLowerCase() !== "terjual").length;
+        const sold = state.products.filter((p) => (p.status || "").toLowerCase() === "terjual").length;
+        $("statAvailable").textContent = avail;
+        $("statSold").textContent = sold;
+      }
+
+      function getFilteredProducts() {
+        const { kondisi, status, search, ukuran, maxPrice } = state.filters;
+        const q = search.trim().toLowerCase();
+        const maxP = Number(maxPrice);
+
+        return state.products.filter((p) => {
+          const itemKondisi = String(p.kondisi || "").trim();
+          const itemStatus = String(p.status || "Tersedia").trim();
+          const isSold = itemStatus.toLowerCase() === "terjual";
+
+          if (kondisi !== "Semua" && itemKondisi.toLowerCase() !== kondisi.toLowerCase()) {
+            return false;
+          }
+          if (status === "Tersedia" && isSold) return false;
+          if (status === "Terjual" && !isSold) return false;
+
+          if (ukuran !== "Semua" && String(p.ukuran || "").trim() !== ukuran) {
+            return false;
+          }
+          if (maxP > 0 && Number(p.harga || 0) > maxP) {
+            return false;
+          }
+          if (q) {
+            const hay = `${p.nama || ""} ${p.merek || ""} ${p.kode_barang || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderCatalog() {
+        const list = getFilteredProducts();
+        const grid = $("catalogGrid");
+        $("catalogCount").textContent = `Menampilkan ${list.length} dari ${state.products.length} sepatu`;
+
+        if (!list.length) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <strong style="color: var(--navy); display: block; margin-bottom: 6px;">Tidak ada sepatu yang cocok dengan filter Anda.</strong>
+              <span>Coba ubah filter kondisi, status, ukuran, atau klik Reset Filter.</span>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = list
+          .map((p) => {
+            const photos = getProductPhotos(p).filter(Boolean);
+            const cover = photos[0] || createShoePreviewSvg({
+              bg1: "#f1f5f9",
+              bg2: "#e2e8f0",
+              upper: "#0c2340",
+              accent: "#06b6d4",
+              sole: "#ffffff",
+              label: p.merek || "Rewalk",
+              angle: "Samping Luar"
+            });
+            const isSold = String(p.status || "").toLowerCase() === "terjual";
+            const isBaru = String(p.kondisi || "").toLowerCase() === "baru";
+
+            return `
+              <article class="product-card ${isSold ? "is-sold" : ""}">
+                <div class="product-media" data-open-detail="${escapeHtml(p.kode_barang)}" role="button" tabindex="0" aria-label="Lihat detail ${escapeHtml(p.merek)} ${escapeHtml(p.nama)}">
+                  <img src="${escapeHtml(cover)}" alt="Sepatu ${escapeHtml(p.merek)} ${escapeHtml(p.nama)} kondisi ${escapeHtml(p.kondisi)}" loading="lazy">
+                  <div class="product-badges">
+                    <span class="badge ${isBaru ? "badge-baru" : "badge-thrift"}">${escapeHtml(p.kondisi || "Thrift")}</span>
+                    <span class="badge ${isSold ? "badge-terjual" : "badge-tersedia"}">${isSold ? "Terjual" : "Tersedia"}</span>
+                  </div>
+                  ${photos.length > 1 ? `<span class="product-photo-count">${photos.length} Foto</span>` : ""}
+                  ${isSold ? `<div class="sold-ribbon">Arsip Terjual</div>` : ""}
+                </div>
+                <div class="product-body">
+                  <div class="product-brand-row">
+                    <span>${escapeHtml(p.merek || "-")}</span>
+                    <span class="product-code">${escapeHtml(p.kode_barang)}</span>
+                  </div>
+                  <h3 class="product-title">${escapeHtml(p.nama)}</h3>
+                  <div class="product-specs">
+                    <span class="spec-pill">Size EU ${escapeHtml(p.ukuran || "-")}</span>
+                    <span class="spec-pill">Skor ${escapeHtml(p.skor_kondisi || "-")}</span>
+                  </div>
+                  <div class="product-footer">
+                    <span class="product-price">${formatRupiah(p.harga)}</span>
+                    <button type="button" class="btn btn-navy btn-sm" data-open-detail="${escapeHtml(p.kode_barang)}">Lihat Detail</button>
+                  </div>
+                </div>
+              </article>`;
+          })
+          .join("");
+      }
+
+      function openProductDetail(kodeBarang) {
+        const product = state.products.find((p) => p.kode_barang === kodeBarang);
+        if (!product) return;
+
+        state.activeProduct = product;
+        const rawSlots = getProductPhotos(product);
+        const photos = rawSlots
+          .map((url, idx) => ({ url, label: ANGLE_LABELS[idx] || `Foto ${idx + 1}` }))
+          .filter((item) => item.url);
+
+        if (!photos.length) {
+          photos.push({
+            url: createShoePreviewSvg({
+              bg1: "#f1f5f9",
+              bg2: "#e2e8f0",
+              upper: "#0c2340",
+              accent: "#06b6d4",
+              sole: "#ffffff",
+              label: product.merek || "Rewalk",
+              angle: "Samping Luar"
+            }),
+            label: ANGLE_LABELS[0]
+          });
+        }
+
+        state.activePhotoIndex = 0;
+        const isSold = String(product.status || "").toLowerCase() === "terjual";
+        const isBaru = String(product.kondisi || "").toLowerCase() === "baru";
+
+        $("detailModalTitle").textContent = `${product.merek} ${product.nama}`;
+        $("detailBadges").innerHTML = `
+          <span class="badge ${isBaru ? "badge-baru" : "badge-thrift"}">${escapeHtml(product.kondisi)}</span>
+          <span class="badge ${isSold ? "badge-terjual" : "badge-tersedia"}">${isSold ? "Arsip Terjual" : "Tersedia"}</span>
+        `;
+        $("detailBrand").textContent = product.merek || "-";
+        $("detailName").textContent = product.nama || "-";
+        $("detailPrice").textContent = formatRupiah(product.harga);
+        $("detailCode").textContent = product.kode_barang || "-";
+        $("detailSize").textContent = `EU ${product.ukuran || "-"}`;
+        $("detailScore").textContent = product.skor_kondisi || "-";
+        $("detailStatus").textContent = isSold ? "Terjual (Arsip)" : "Tersedia";
+        $("detailNotes").textContent =
+          product.catatan || "Lolos legit check tim Rewalk serta sudah melalui pembersihan & sterilisasi antibakteri.";
+
+        const waMsg = isSold
+          ? `Halo Rewalk, saya melihat arsip sepatu terjual berikut dan ingin tanya stok serupa:\nKode: ${product.kode_barang}\nNama: ${product.nama}\nMerek: ${product.merek}\nUkuran: EU ${product.ukuran}\nHarga: ${formatRupiah(product.harga)}`
+          : `Halo Rewalk, saya tertarik memesan sepatu berikut:\nKode Barang: ${product.kode_barang}\nNama: ${product.nama}\nMerek: ${product.merek}\nUkuran: EU ${product.ukuran}\nHarga: ${formatRupiah(product.harga)}\n\nApakah stok masih tersedia?`;
+
+        const waBtn = $("detailWaBtn");
+        waBtn.href = buildWhatsAppUrl(waMsg);
+        waBtn.textContent = isSold ? "Tanya Stok Serupa via WhatsApp" : "Pesan via WhatsApp";
+
+        function renderDetailGallery() {
+          const current = photos[state.activePhotoIndex] || photos[0];
+          $("detailMainImg").src = current.url;
+          $("detailMainImg").alt = `${product.merek} ${product.nama} — ${current.label}`;
+          $("detailAngleTag").textContent = current.label;
+          $("galleryPrevBtn").hidden = photos.length <= 1;
+          $("galleryNextBtn").hidden = photos.length <= 1;
+
+          $("detailThumbs").innerHTML = photos
+            .map(
+              (item, idx) => `
+            <button type="button" class="thumb-btn ${idx === state.activePhotoIndex ? "is-active" : ""}" data-thumb-index="${idx}" aria-label="Tampilkan ${escapeHtml(item.label)}">
+              <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.label)}">
+            </button>`
+            )
+            .join("");
+        }
+
+        $("galleryPrevBtn").onclick = () => {
+          state.activePhotoIndex = (state.activePhotoIndex - 1 + photos.length) % photos.length;
+          renderDetailGallery();
+        };
+        $("galleryNextBtn").onclick = () => {
+          state.activePhotoIndex = (state.activePhotoIndex + 1) % photos.length;
+          renderDetailGallery();
+        };
+        $("detailThumbs").onclick = (e) => {
+          const btn = e.target.closest("[data-thumb-index]");
+          if (!btn) return;
+          state.activePhotoIndex = Number(btn.dataset.thumbIndex);
+          renderDetailGallery();
+        };
+
+        renderDetailGallery();
+        openModal("productModal");
+      }
+
+      async function loadCatalog(silent = false) {
+        if (!silent) renderCatalogSkeleton();
+
+        if (!isConfiguredUrl()) {
+          state.isLiveMode = false;
+          $("demoBar").hidden = false;
+          if (!state.products.length) state.products = buildDemoProducts();
+          populateSizeFilter();
+          updateHeroStats();
+          renderCatalog();
+          if (state.adminAuthenticated) renderAdminStockList();
+          return;
+        }
+
+        try {
+          const data = await apiGet({ action: "getCatalog" });
+          if (data && data.ok && Array.isArray(data.items)) {
+            state.isLiveMode = true;
+            $("demoBar").hidden = true;
+            state.products = data.items;
+            populateSizeFilter();
+            updateHeroStats();
+            renderCatalog();
+            if (state.adminAuthenticated) renderAdminStockList();
+          } else {
+            throw new Error((data && data.error) || "Respon katalog tidak valid.");
+          }
+        } catch (err) {
+          state.isLiveMode = false;
+          $("demoBar").hidden = false;
+          $("demoBarMsg").textContent =
+            "Gagal terhubung ke Apps Script (" + err.message + "). Menampilkan data pratinjau lokal.";
+          if (!state.products.length) state.products = buildDemoProducts();
+          populateSizeFilter();
+          updateHeroStats();
+          renderCatalog();
+          showToast("Gagal memuat live Google Sheets, beralih ke pratinjau lokal.", "warning");
+        }
+      }
+
+      /* ====================================================================
+         8. SLIDER BEFORE – AFTER INTERAKTIF (DESKTOP & SENTUH PONSEL)
+         ==================================================================== */
+      function initBeforeAfter() {
+        const stage = $("baStage");
+        const range = $("baRange");
+
+        function setPosition(percent) {
+          const clamped = Math.max(0, Math.min(100, percent));
+          stage.style.setProperty("--pos", clamped + "%");
+          range.value = String(Math.round(clamped));
+        }
+
+        function setCase(index) {
+          const c = BEFORE_AFTER_CASES[index] || BEFORE_AFTER_CASES[0];
+          $("baBeforeImg").src = c.before;
+          $("baBeforeImg").alt = `Kondisi sebelum — ${c.title}`;
+          $("baAfterImg").src = c.after;
+          $("baAfterImg").alt = `Kondisi sesudah — ${c.title}`;
+          $("baCaptionTitle").innerHTML = `<strong>${escapeHtml(c.title)}</strong> — ${escapeHtml(c.desc)}`;
+          document.querySelectorAll("[data-ba-case]").forEach((btn) => {
+            const active = Number(btn.dataset.baCase) === index;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-selected", String(active));
+          });
+          setPosition(50);
+        }
+
+        range.addEventListener("input", () => setPosition(Number(range.value)));
+
+        let dragging = false;
+        function updateFromPointer(clientX) {
+          const rect = stage.getBoundingClientRect();
+          if (!rect.width) return;
+          const pct = ((clientX - rect.left) / rect.width) * 100;
+          setPosition(pct);
+        }
+
+        stage.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          updateFromPointer(e.clientX);
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          updateFromPointer(e.clientX);
+        });
+        window.addEventListener("pointerup", () => {
+          dragging = false;
+        });
+
+        document.querySelectorAll("[data-ba-case]").forEach((btn) => {
+          btn.addEventListener("click", () => setCase(Number(btn.dataset.baCase)));
+        });
+
+        setCase(0);
+      }
+
+      /* ====================================================================
+         9. BOOKING CUCI & CEK STATUS CUCIAN
+         ==================================================================== */
+      async function handleBookingSubmit(e) {
+        e.preventDefault();
+        const errBox = $("bookingError");
+        errBox.hidden = true;
+
+        const nama = $("bkNama").value.trim();
+        const no_wa = $("bkWa").value.trim();
+        const paket = $("bkPaket").value;
+        const bahan = $("bkBahan").value;
+        const metodeInput = document.querySelector('input[name="metode"]:checked');
+        const metode = metodeInput ? metodeInput.value : "Drop-off";
+
+        if (!nama || !no_wa) {
+          errBox.textContent = "Harap lengkapi Nama Lengkap dan Nomor WhatsApp Anda.";
+          errBox.hidden = false;
+          return;
+        }
+
+        const btn = $("bookingSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Mengirim booking...";
+
+        try {
+          let kodeNota = "";
+          if (isConfiguredUrl()) {
+            const res = await apiPost({
+              action: "createBooking",
+              nama,
+              no_wa,
+              paket,
+              bahan,
+              metode
+            });
+            if (!res || !res.ok || !res.kode_nota) {
+              throw new Error((res && res.error) || "Gagal menyimpan booking.");
+            }
+            kodeNota = res.kode_nota;
+          } else {
+            kodeNota = generateClientCode("CLN");
+            demoOrders.unshift({
+              kode_nota: kodeNota,
+              nama,
+              no_wa,
+              paket,
+              bahan,
+              metode,
+              status: "Menunggu",
+              created_at: new Date().toLocaleString("id-ID")
+            });
+          }
+
+          $("notaCodeText").textContent = kodeNota;
+          $("trackNotaInput").value = kodeNota;
+          const waText = `Halo Rewalk, saya baru saja booking cuci sepatu:\nKode Nota: ${kodeNota}\nNama: ${nama}\nPaket: ${paket}\nBahan: ${bahan}\nMetode: ${metode}`;
+          $("bookingWaLink").href = buildWhatsAppUrl(waText);
+          $("notaResult").hidden = false;
+          $("bookingForm").reset();
+          showToast(`Booking berhasil! Kode nota Anda: ${kodeNota}`, "success");
+        } catch (err) {
+          errBox.textContent = "Terjadi kesalahan saat booking: " + err.message;
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Kirim Booking & Dapatkan Kode Nota";
+        }
+      }
+
+      function getStatusStageIndex(statusText) {
+        const s = String(statusText || "").toLowerCase();
+        if (s.includes("selesai") || s.includes("siap")) return 4;
+        if (s.includes("qc") || s.includes("quality") || s.includes("steril")) return 3;
+        if (s.includes("proses") || s.includes("cuci")) return 2;
+        if (s.includes("terima") || s.includes("menunggu")) return 1;
+        return 1;
+      }
+
+      async function handleTrackOrder(e) {
+        e.preventDefault();
+        const errBox = $("trackError");
+        const resultBox = $("trackResult");
+        errBox.hidden = true;
+        resultBox.hidden = true;
+
+        const kode = $("trackNotaInput").value.trim().toUpperCase();
+        if (!kode) {
+          errBox.textContent = "Masukkan kode nota terlebih dahulu (contoh: CLN-261212-101).";
+          errBox.hidden = false;
+          return;
+        }
+
+        const btn = $("trackSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Mencari...";
+
+        try {
+          let order = null;
+          if (isConfiguredUrl()) {
+            const res = await apiGet({ action: "checkOrder", kode_nota: kode });
+            if (res && res.ok && res.order) {
+              order = res.order;
+            } else {
+              throw new Error((res && res.error) || "Kode nota tidak ditemukan di Antrean Cuci.");
+            }
+          } else {
+            order = demoOrders.find((o) => o.kode_nota.toUpperCase() === kode);
+            if (!order) {
+              throw new Error("Kode nota tidak ditemukan (Mode Demo — coba buat booking atau cek CLN-261212-101).");
+            }
+          }
+
+          $("trKode").textContent = order.kode_nota;
+          $("trStatusBadge").textContent = order.status || "Menunggu";
+          $("trNama").textContent = order.nama || "-";
+          $("trPaket").textContent = order.paket || "-";
+          $("trBahan").textContent = order.bahan || "-";
+          $("trMetode").textContent = order.metode || "-";
+          $("trCreated").textContent = order.created_at || "-";
+
+          const stageCount = getStatusStageIndex(order.status);
+          const steps = $("trSteps").querySelectorAll(".track-step");
+          steps.forEach((stepEl, i) => {
+            stepEl.classList.toggle("is-done", i < stageCount);
+          });
+
+          resultBox.hidden = false;
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Cek Status";
+        }
+      }
+
+      /* ====================================================================
+         10. PANEL ADMIN (LOGIN PIN SERVER, TAMBAH STOK, EDIT FOTO, ARSIP/HAPUS)
+         ==================================================================== */
+      function openConfirmDialog({ title, message, okText, okClass = "btn-danger", onConfirm }) {
+        $("confirmTitle").textContent = title;
+        $("confirmMessage").textContent = message;
+        const okBtn = $("confirmOkBtn");
+        okBtn.textContent = okText || "Ya, Lanjutkan";
+        okBtn.className = `btn ${okClass}`;
+        state.confirmCallback = onConfirm;
+        openModal("confirmModal");
+      }
+
+      function renderPhotoSlotsEditor({ containerId, slots, onUpdate }) {
+        const container = $(containerId);
+        container.innerHTML = slots
+          .map((slot, idx) => {
+            const isCover = idx === 0;
+            const hasPhoto = Boolean(slot && slot.preview);
+            return `
+              <div class="photo-slot-card ${isCover ? "is-cover" : ""}" data-slot-index="${idx}">
+                <div class="photo-slot-header">
+                  <span>${isCover ? "★ Foto 1 (Sampul)" : `Foto ${idx + 1}`}</span>
+                  <span style="font-weight: 600; color: var(--text-soft);">${idx === 0 ? "Utama" : ANGLE_LABELS[idx].split(" ")[1] || ""}</span>
+                </div>
+                <div class="photo-slot-preview">
+                  ${
+                    hasPhoto
+                      ? `<img src="${escapeHtml(slot.preview)}" alt="Pratinjau ${escapeHtml(ANGLE_LABELS[idx])}">`
+                      : `<span class="photo-slot-empty">${escapeHtml(ANGLE_LABELS[idx])}<br>Kosong</span>`
+                  }
+                </div>
+                <div class="slot-meta">
+                  ${
+                    hasPhoto
+                      ? slot.isNew
+                        ? `Baru • ${slot.sizeKb} KB (${slot.ext.toUpperCase()})`
+                        : "Foto tersimpan"
+                      : "JPG / PNG / WebP"
+                  }
+                </div>
+                <div class="photo-slot-controls">
+                  <label class="slot-mini-btn" style="cursor: pointer;">
+                    ${hasPhoto ? "Ganti" : "+ Unggah"}
+                    <input type="file" accept="image/jpeg,image/png,image/webp" hidden data-slot-file="${idx}">
+                  </label>
+                  ${
+                    hasPhoto && idx > 0
+                      ? `<button type="button" class="slot-mini-btn" data-slot-move-left="${idx}" title="Geser kiri">←</button>`
+                      : ""
+                  }
+                  ${
+                    hasPhoto && idx < 4
+                      ? `<button type="button" class="slot-mini-btn" data-slot-move-right="${idx}" title="Geser kanan">→</button>`
+                      : ""
+                  }
+                  ${
+                    hasPhoto && idx > 0
+                      ? `<button type="button" class="slot-mini-btn is-cover-btn" data-slot-set-cover="${idx}">Sampul</button>`
+                      : ""
+                  }
+                  ${
+                    hasPhoto
+                      ? `<button type="button" class="slot-mini-btn is-danger" data-slot-delete="${idx}">Hapus</button>`
+                      : ""
+                  }
+                </div>
+              </div>`;
+          })
+          .join("");
+
+        // File change handler (kompresi Canvas ke WebP)
+        container.querySelectorAll("[data-slot-file]").forEach((input) => {
+          input.addEventListener("change", async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const idx = Number(input.dataset.slotFile);
+            try {
+              const compressed = await compressImageToWebP(file);
+              const prev = slots[idx];
+              if (prev && !prev.isNew && prev.url && containerId === "editPhotoSlotsGrid") {
+                state.editRemovedUrls.push(prev.url);
+              }
+              slots[idx] = {
+                isNew: true,
+                preview: compressed.preview,
+                base64: compressed.base64,
+                mimeType: compressed.mimeType,
+                sizeKb: compressed.sizeKb,
+                ext: compressed.ext
+              };
+              onUpdate();
+              showToast(`Foto slot ${idx + 1} dikompresi (${compressed.sizeKb} KB ${compressed.ext.toUpperCase()}).`, "success");
+            } catch (err) {
+              showToast(err.message, "error");
+            }
+          });
+        });
+
+        container.onclick = (e) => {
+          const leftBtn = e.target.closest("[data-slot-move-left]");
+          const rightBtn = e.target.closest("[data-slot-move-right]");
+          const coverBtn = e.target.closest("[data-slot-set-cover]");
+          const delBtn = e.target.closest("[data-slot-delete]");
+
+          if (leftBtn) {
+            const i = Number(leftBtn.dataset.slotMoveLeft);
+            [slots[i - 1], slots[i]] = [slots[i], slots[i - 1]];
+            onUpdate();
+          } else if (rightBtn) {
+            const i = Number(rightBtn.dataset.slotMoveRight);
+            [slots[i + 1], slots[i]] = [slots[i], slots[i + 1]];
+            onUpdate();
+          } else if (coverBtn) {
+            const i = Number(coverBtn.dataset.slotSetCover);
+            const chosen = slots[i];
+            slots[i] = slots[0];
+            slots[0] = chosen;
+            onUpdate();
+          } else if (delBtn) {
+            const i = Number(delBtn.dataset.slotDelete);
+            const prev = slots[i];
+            if (prev && !prev.isNew && prev.url && containerId === "editPhotoSlotsGrid") {
+              state.editRemovedUrls.push(prev.url);
+            }
+            slots[i] = null;
+            onUpdate();
+          }
+        };
+      }
+
+      function renderAddPhotoSlots() {
+        renderPhotoSlotsEditor({
+          containerId: "addPhotoSlotsGrid",
+          slots: state.addSlots,
+          onUpdate: renderAddPhotoSlots
+        });
+      }
+
+      function renderEditPhotoSlots() {
+        renderPhotoSlotsEditor({
+          containerId: "editPhotoSlotsGrid",
+          slots: state.editSlots,
+          onUpdate: renderEditPhotoSlots
+        });
+      }
+
+      function renderAdminStockList() {
+        const listEl = $("adminStockList");
+        const q = ($("adminStockSearch").value || "").trim().toLowerCase();
+        const items = state.products.filter((p) => {
+          if (!q) return true;
+          return `${p.kode_barang} ${p.merek} ${p.nama} ${p.status}`.toLowerCase().includes(q);
+        });
+
+        if (!items.length) {
+          listEl.innerHTML = `<div class="empty-state">Tidak ada item stok ditemukan.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = items
+          .map((p) => {
+            const photos = getProductPhotos(p).filter(Boolean);
+            const isSold = String(p.status || "").toLowerCase() === "terjual";
+            const thumb = photos[0] || "Img/logo-rewalk.png";
+            return `
+              <div class="admin-stock-item">
+                <div class="admin-stock-main">
+                  <img src="${escapeHtml(thumb)}" alt="${escapeHtml(p.nama)}" class="admin-stock-thumb">
+                  <div class="admin-stock-info">
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                      <span class="product-code">${escapeHtml(p.kode_barang)}</span>
+                      <span class="badge ${String(p.kondisi).toLowerCase() === "baru" ? "badge-baru" : "badge-thrift"}">${escapeHtml(p.kondisi)}</span>
+                      <span class="badge ${isSold ? "badge-terjual" : "badge-tersedia"}">${isSold ? "Terjual" : "Tersedia"}</span>
+                    </div>
+                    <h4>${escapeHtml(p.merek)} — ${escapeHtml(p.nama)}</h4>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">
+                      Size EU ${escapeHtml(p.ukuran)} &bull; ${formatRupiah(p.harga)} &bull; ${photos.length}/5 Foto
+                    </div>
+                  </div>
+                </div>
+                <div class="admin-stock-actions">
+                  <button type="button" class="btn btn-outline btn-sm" data-admin-edit-photo="${escapeHtml(p.kode_barang)}">Edit Foto</button>
+                  <button type="button" class="btn btn-warning btn-sm" data-admin-archive="${escapeHtml(p.kode_barang)}">
+                    ${isSold ? "Aktifkan Kembali" : "Pindah Arsip Terjual"}
+                  </button>
+                  <button type="button" class="btn btn-danger btn-sm" data-admin-delete="${escapeHtml(p.kode_barang)}">Hapus Permanen</button>
+                </div>
+              </div>`;
+          })
+          .join("");
+      }
+
+      async function loadAdminQueue() {
+        const listEl = $("adminQueueList");
+        listEl.innerHTML = `<div style="font-size: 0.86rem; color: var(--text-soft);">Memuat antrean cuci...</div>`;
+
+        try {
+          if (isConfiguredUrl()) {
+            const res = await apiPost({ action: "getOrders", pin: state.adminPin });
+            if (!res || !res.ok) throw new Error((res && res.error) || "Gagal memuat antrean.");
+            state.queueItems = res.orders || [];
+          } else {
+            state.queueItems = [...demoOrders];
+          }
+          renderAdminQueue();
+        } catch (err) {
+          listEl.innerHTML = `<div class="alert-inline is-error">${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      function renderAdminQueue() {
+        const listEl = $("adminQueueList");
+        if (!state.queueItems.length) {
+          listEl.innerHTML = `<div class="empty-state">Belum ada antrean cuci.</div>`;
+          return;
+        }
+        const statuses = ["Menunggu", "Diterima", "Proses Cuci", "Quality Check", "Siap Diambil", "Selesai"];
+        listEl.innerHTML = state.queueItems
+          .map(
+            (o) => `
+          <div class="queue-item">
+            <div>
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <strong style="color: var(--navy);">${escapeHtml(o.kode_nota)}</strong>
+                <span class="badge badge-baru">${escapeHtml(o.paket)}</span>
+                <span style="font-size: 0.78rem; color: var(--text-soft);">${escapeHtml(o.created_at || "")}</span>
+              </div>
+              <div style="font-size: 0.85rem; margin-top: 4px;">
+                <strong>${escapeHtml(o.nama)}</strong> (${escapeHtml(o.no_wa)}) &bull; Bahan: ${escapeHtml(o.bahan)} &bull; ${escapeHtml(o.metode)}
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <label class="sr-only" for="qStatus-${escapeHtml(o.kode_nota)}">Status ${escapeHtml(o.kode_nota)}</label>
+              <select id="qStatus-${escapeHtml(o.kode_nota)}" class="select" style="width: auto; padding: 7px 10px;" data-queue-status="${escapeHtml(o.kode_nota)}">
+                ${statuses
+                  .map((st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`)
+                  .join("")}
+              </select>
+            </div>
+          </div>`
+          )
+          .join("");
+      }
+
+      async function handleAdminLogin(e) {
+        e.preventDefault();
+        const errBox = $("adminLoginError");
+        errBox.hidden = true;
+        const pin = $("adminPinInput").value.trim();
+
+        if (!pin) {
+          errBox.textContent = "PIN Admin wajib diisi.";
+          errBox.hidden = false;
+          return;
+        }
+
+        const btn = $("adminLoginSubmit");
+        btn.disabled = true;
+        btn.textContent = "Memverifikasi PIN...";
+
+        try {
+          if (isConfiguredUrl()) {
+            const res = await apiPost({ action: "verifyAdminPin", pin });
+            if (!res || !res.ok) {
+              throw new Error((res && res.error) || "PIN Admin tidak valid.");
+            }
+          } else if (pin.length < 4) {
+            throw new Error("Masukkan minimal 4 karakter untuk mencoba pratinjau lokal.");
+          }
+
+          state.adminPin = pin;
+          state.adminAuthenticated = true;
+          $("adminPinInput").value = "";
+          closeModal("adminLoginModal");
+          $("adminSyncLabel").textContent = isConfiguredUrl()
+            ? "Terhubung Live ke Google Sheets & Google Drive"
+            : "Mode Pratinjau Lokal (Perubahan disimpan sementara di memori browser)";
+          renderAdminStockList();
+          renderAddPhotoSlots();
+          openModal("adminPanelModal");
+          showToast("Login Admin berhasil.", "success");
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Masuk Panel Admin";
+        }
+      }
+
+      async function handleAddStock(e) {
+        e.preventDefault();
+        const errBox = $("addStockError");
+        errBox.hidden = true;
+
+        const kode_barang = $("addKode").value.trim().toUpperCase() || generateClientCode("RWK");
+        const merek = $("addMerek").value.trim();
+        const nama = $("addNama").value.trim();
+        const kondisi = $("addKondisi").value;
+        const ukuran = $("addUkuran").value.trim();
+        const harga = Number($("addHarga").value);
+        const skor_kondisi = $("addSkor").value.trim();
+        const status = $("addStatus").value;
+        const catatan = $("addCatatan").value.trim();
+
+        if (!merek || !nama || !ukuran || !harga || !skor_kondisi || !catatan) {
+          errBox.textContent = "Mohon lengkapi semua kolom wajib bertanda *.";
+          errBox.hidden = false;
+          return;
+        }
+
+        // Pastikan foto_utama terisi jika ada foto di slot lain
+        const compactPhotos = state.addSlots.filter(Boolean);
+        if (!compactPhotos.length) {
+          errBox.textContent = "Unggah minimal 1 foto sepatu (Foto 1 / Sampul).";
+          errBox.hidden = false;
+          return;
+        }
+
+        const btn = $("addStockSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Mengunggah foto & menyimpan stok...";
+
+        try {
+          if (isConfiguredUrl()) {
+            const photoPayload = state.addSlots.map((slot, idx) =>
+              slot
+                ? {
+                    slotIndex: idx,
+                    base64: slot.base64,
+                    mimeType: slot.mimeType,
+                    ext: slot.ext
+                  }
+                : null
+            );
+
+            const res = await apiPost({
+              action: "addProduct",
+              pin: state.adminPin,
+              product: {
+                kode_barang,
+                nama,
+                merek,
+                kondisi,
+                ukuran,
+                harga,
+                skor_kondisi,
+                catatan,
+                status
+              },
+              photos: photoPayload
+            });
+
+            if (!res || !res.ok) {
+              throw new Error((res && res.error) || "Gagal menambahkan stok.");
+            }
+            await loadCatalog(true);
+          } else {
+            const urls = state.addSlots.map((s) => (s ? s.preview : ""));
+            state.products.unshift({
+              kode_barang,
+              nama,
+              merek,
+              kondisi,
+              ukuran,
+              harga,
+              skor_kondisi,
+              catatan,
+              status,
+              foto_utama: urls[0] || "",
+              foto_2: urls[1] || "",
+              foto_3: urls[2] || "",
+              foto_4: urls[3] || "",
+              foto_5: urls[4] || "",
+              updated_at: new Date().toLocaleString("id-ID")
+            });
+            populateSizeFilter();
+            updateHeroStats();
+            renderCatalog();
+            renderAdminStockList();
+          }
+
+          $("addStockForm").reset();
+          state.addSlots = [null, null, null, null, null];
+          renderAddPhotoSlots();
+          switchAdminTab("stock");
+          showToast(`Stok ${kode_barang} berhasil ditambahkan!`, "success");
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Simpan Stok ke Google Sheets & Upload Foto ke Drive";
+        }
+      }
+
+      function openEditPhotoModal(kodeBarang) {
+        const product = state.products.find((p) => p.kode_barang === kodeBarang);
+        if (!product) return;
+
+        state.editProductCode = kodeBarang;
+        state.editRemovedUrls = [];
+        const existing = getProductPhotos(product);
+        state.editSlots = [0, 1, 2, 3, 4].map((i) =>
+          existing[i]
+            ? { isNew: false, url: existing[i], preview: existing[i] }
+            : null
+        );
+
+        $("editPhotoSubtitle").textContent = `${product.kode_barang} — ${product.merek} ${product.nama}`;
+        $("editPhotoError").hidden = true;
+        renderEditPhotoSlots();
+        openModal("editPhotoModal");
+      }
+
+      async function handleSavePhotoChanges() {
+        const errBox = $("editPhotoError");
+        errBox.hidden = true;
+
+        const hasAny = state.editSlots.some(Boolean);
+        if (!hasAny) {
+          errBox.textContent = "Sisakan minimal 1 foto produk sebelum menyimpan.";
+          errBox.hidden = false;
+          return;
+        }
+
+        // Jika slot 0 kosong tapi ada foto di slot lain, promosikan otomatis ke foto_utama
+        if (!state.editSlots[0]) {
+          const firstIdx = state.editSlots.findIndex(Boolean);
+          if (firstIdx > 0) {
+            state.editSlots[0] = state.editSlots[firstIdx];
+            state.editSlots[firstIdx] = null;
+            renderEditPhotoSlots();
+          }
+        }
+
+        const btn = $("savePhotoChangesBtn");
+        btn.disabled = true;
+        btn.textContent = "Menyimpan perubahan foto...";
+
+        try {
+          if (isConfiguredUrl()) {
+            const slotsPayload = state.editSlots.map((slot) => {
+              if (!slot) return null;
+              if (slot.isNew) {
+                return {
+                  type: "new",
+                  base64: slot.base64,
+                  mimeType: slot.mimeType,
+                  ext: slot.ext
+                };
+              }
+              return { type: "existing", url: slot.url };
+            });
+
+            const res = await apiPost({
+              action: "updateProductPhotos",
+              pin: state.adminPin,
+              kode_barang: state.editProductCode,
+              slots: slotsPayload,
+              removedUrls: state.editRemovedUrls
+            });
+
+            if (!res || !res.ok) {
+              throw new Error((res && res.error) || "Gagal memperbarui foto produk.");
+            }
+            await loadCatalog(true);
+          } else {
+            const p = state.products.find((item) => item.kode_barang === state.editProductCode);
+            if (p) {
+              p.foto_utama = state.editSlots[0] ? state.editSlots[0].preview : "";
+              p.foto_2 = state.editSlots[1] ? state.editSlots[1].preview : "";
+              p.foto_3 = state.editSlots[2] ? state.editSlots[2].preview : "";
+              p.foto_4 = state.editSlots[3] ? state.editSlots[3].preview : "";
+              p.foto_5 = state.editSlots[4] ? state.editSlots[4].preview : "";
+              p.updated_at = new Date().toLocaleString("id-ID");
+            }
+            renderCatalog();
+            renderAdminStockList();
+          }
+
+          closeModal("editPhotoModal");
+          showToast("Perubahan foto & urutan sampul berhasil disimpan!", "success");
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Simpan Perubahan Foto";
+        }
+      }
+
+      function confirmArchiveProduct(kodeBarang) {
+        const p = state.products.find((item) => item.kode_barang === kodeBarang);
+        if (!p) return;
+        const isSold = String(p.status || "").toLowerCase() === "terjual";
+        const nextStatus = isSold ? "Tersedia" : "Terjual";
+
+        openConfirmDialog({
+          title: isSold ? "Aktifkan Kembali Stok?" : "Pindahkan ke Arsip Terjual?",
+          message: isSold
+            ? `Ubah status "${p.merek} ${p.nama}" (${p.kode_barang}) kembali menjadi Tersedia di katalog publik?`
+            : `Sepatu "${p.merek} ${p.nama}" (${p.kode_barang}) akan diubah statusnya menjadi Terjual dan otomatis tampil di filter Arsip Terjual.`,
+          okText: isSold ? "Aktifkan Kembali" : "Ya, Pindah Arsip Terjual",
+          okClass: "btn-warning",
+          onConfirm: async () => {
+            if (isConfiguredUrl()) {
+              const res = await apiPost({
+                action: "archiveProduct",
+                pin: state.adminPin,
+                kode_barang: kodeBarang,
+                status: nextStatus
+              });
+              if (!res || !res.ok) throw new Error((res && res.error) || "Gagal mengubah status.");
+              await loadCatalog(true);
+            } else {
+              p.status = nextStatus;
+              p.updated_at = new Date().toLocaleString("id-ID");
+              updateHeroStats();
+              renderCatalog();
+              renderAdminStockList();
+            }
+            showToast(`Status ${kodeBarang} diubah menjadi ${nextStatus}.`, "success");
+          }
+        });
+      }
+
+      function confirmDeleteProduct(kodeBarang) {
+        const p = state.products.find((item) => item.kode_barang === kodeBarang);
+        if (!p) return;
+
+        openConfirmDialog({
+          title: "Hapus Stok Secara Permanen?",
+          message: `PERINGATAN: Baris data "${p.merek} ${p.nama}" (${p.kode_barang}) di Google Sheets beserta seluruh file foto terkait di Google Drive akan dihapus permanen dan tidak dapat dikembalikan.`,
+          okText: "Ya, Hapus Permanen",
+          okClass: "btn-danger",
+          onConfirm: async () => {
+            if (isConfiguredUrl()) {
+              const res = await apiPost({
+                action: "deleteProduct",
+                pin: state.adminPin,
+                kode_barang: kodeBarang
+              });
+              if (!res || !res.ok) throw new Error((res && res.error) || "Gagal menghapus stok.");
+              await loadCatalog(true);
+            } else {
+              state.products = state.products.filter((item) => item.kode_barang !== kodeBarang);
+              populateSizeFilter();
+              updateHeroStats();
+              renderCatalog();
+              renderAdminStockList();
+            }
+            showToast(`Stok ${kodeBarang} dan fotonya telah dihapus permanen.`, "success");
+          }
+        });
+      }
+
+      function switchAdminTab(tabName) {
+        document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.adminTab === tabName);
+        });
+        $("adminPaneStock").hidden = tabName !== "stock";
+        $("adminPaneAdd").hidden = tabName !== "add";
+        $("adminPaneQueue").hidden = tabName !== "queue";
+        if (tabName === "queue") loadAdminQueue();
+      }
+
+      /* ====================================================================
+         11. BINDING EVENT & INISIALISASI HALAMAN
+         ==================================================================== */
+      function initEvents() {
+        // Footer dynamic links & year
+        $("currentYear").textContent = String(new Date().getFullYear());
+        $("footerWaLink").href = buildWhatsAppUrl("Halo Rewalk, saya ingin bertanya tentang katalog sepatu / layanan cuci sepatu.");
+
+        // Mobile Nav Toggle
+        const navToggle = $("navToggle");
+        const siteNav = $("siteNav");
+        navToggle.addEventListener("click", () => {
+          const open = siteNav.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", String(open));
+        });
+        siteNav.querySelectorAll("a").forEach((a) => {
+          a.addEventListener("click", () => {
+            siteNav.classList.remove("is-open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        // Demo Bar close
+        $("closeDemoBar").addEventListener("click", () => {
+          $("demoBar").hidden = true;
+        });
+
+        // Catalog filter chips
+        document.querySelectorAll("[data-filter-kondisi]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.filters.kondisi = btn.dataset.filterKondisi;
+            document.querySelectorAll("[data-filter-kondisi]").forEach((b) => b.classList.toggle("is-active", b === btn));
+            renderCatalog();
+          });
+        });
+
+        document.querySelectorAll("[data-filter-status]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.filters.status = btn.dataset.filterStatus;
+            document.querySelectorAll("[data-filter-status]").forEach((b) => b.classList.toggle("is-active", b === btn));
+            renderCatalog();
+          });
+        });
+
+        $("searchInput").addEventListener("input", (e) => {
+          state.filters.search = e.target.value;
+          renderCatalog();
+        });
+        $("sizeFilter").addEventListener("change", (e) => {
+          state.filters.ukuran = e.target.value;
+          renderCatalog();
+        });
+        $("maxPriceInput").addEventListener("input", (e) => {
+          state.filters.maxPrice = e.target.value;
+          renderCatalog();
+        });
+        $("resetFiltersBtn").addEventListener("click", () => {
+          state.filters = { kondisi: "Semua", status: "Tersedia", search: "", ukuran: "Semua", maxPrice: "" };
+          $("searchInput").value = "";
+          $("sizeFilter").value = "Semua";
+          $("maxPriceInput").value = "";
+          document.querySelectorAll("[data-filter-kondisi]").forEach((b) => b.classList.toggle("is-active", b.dataset.filterKondisi === "Semua"));
+          document.querySelectorAll("[data-filter-status]").forEach((b) => b.classList.toggle("is-active", b.dataset.filterStatus === "Tersedia"));
+          renderCatalog();
+        });
+        $("refreshCatalogBtn").addEventListener("click", () => loadCatalog(false));
+
+        // Open product detail from catalog grid
+        $("catalogGrid").addEventListener("click", (e) => {
+          const trigger = e.target.closest("[data-open-detail]");
+          if (trigger) openProductDetail(trigger.dataset.openDetail);
+        });
+        $("catalogGrid").addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            const trigger = e.target.closest("[data-open-detail]");
+            if (trigger) {
+              e.preventDefault();
+              openProductDetail(trigger.dataset.openDetail);
+            }
+          }
+        });
+
+        // Quick select service package -> scroll to booking
+        document.querySelectorAll(".select-package-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            $("bkPaket").value = btn.dataset.package;
+            $("booking").scrollIntoView({ behavior: "smooth" });
+            $("bkNama").focus({ preventScroll: true });
+          });
+        });
+
+        // Booking & Track forms
+        $("bookingForm").addEventListener("submit", handleBookingSubmit);
+        $("trackForm").addEventListener("submit", handleTrackOrder);
+        $("copyNotaBtn").addEventListener("click", async () => {
+          const code = $("notaCodeText").textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            showToast(`Kode nota ${code} disalin.`, "success");
+          } catch {
+            showToast(`Salin manual kode nota: ${code}`, "info");
+          }
+        });
+
+        // Admin entry & login
+        $("openAdminBtn").addEventListener("click", () => {
+          if (state.adminAuthenticated) {
+            renderAdminStockList();
+            openModal("adminPanelModal");
+          } else {
+            $("adminLoginError").hidden = true;
+            $("loginDemoHint").hidden = isConfiguredUrl();
+            openModal("adminLoginModal");
+            setTimeout(() => $("adminPinInput").focus(), 60);
+          }
+        });
+
+        $("adminLoginForm").addEventListener("submit", handleAdminLogin);
+        $("adminLogoutBtn").addEventListener("click", () => {
+          state.adminPin = "";
+          state.adminAuthenticated = false;
+          closeModal("adminPanelModal");
+          showToast("Anda telah keluar dari Panel Admin.", "info");
+        });
+
+        // Admin tabs & stock actions
+        document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab));
+        });
+        $("adminStockSearch").addEventListener("input", renderAdminStockList);
+        $("adminReloadStockBtn").addEventListener("click", () => loadCatalog(true));
+        $("adminReloadQueueBtn").addEventListener("click", loadAdminQueue);
+        $("addStockForm").addEventListener("submit", handleAddStock);
+        $("savePhotoChangesBtn").addEventListener("click", handleSavePhotoChanges);
+
+        $("adminStockList").addEventListener("click", (e) => {
+          const editBtn = e.target.closest("[data-admin-edit-photo]");
+          const archBtn = e.target.closest("[data-admin-archive]");
+          const delBtn = e.target.closest("[data-admin-delete]");
+          if (editBtn) openEditPhotoModal(editBtn.dataset.adminEditPhoto);
+          else if (archBtn) confirmArchiveProduct(archBtn.dataset.adminArchive);
+          else if (delBtn) confirmDeleteProduct(delBtn.dataset.adminDelete);
+        });
+
+        // Admin queue status update
+        $("adminQueueList").addEventListener("change", async (e) => {
+          const sel = e.target.closest("[data-queue-status]");
+          if (!sel) return;
+          const kodeNota = sel.dataset.queueStatus;
+          const newStatus = sel.value;
+          try {
+            if (isConfiguredUrl()) {
+              const res = await apiPost({
+                action: "updateOrderStatus",
+                pin: state.adminPin,
+                kode_nota: kodeNota,
+                status: newStatus
+              });
+              if (!res || !res.ok) throw new Error((res && res.error) || "Gagal memperbarui status.");
+            } else {
+              const found = demoOrders.find((o) => o.kode_nota === kodeNota);
+              if (found) found.status = newStatus;
+            }
+            showToast(`Status ${kodeNota} diperbarui ke "${newStatus}".`, "success");
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        });
+
+        // Confirm dialog buttons
+        $("confirmCancelBtn").addEventListener("click", () => closeModal("confirmModal"));
+        $("confirmOkBtn").addEventListener("click", async () => {
+          const okBtn = $("confirmOkBtn");
+          if (!state.confirmCallback) return closeModal("confirmModal");
+          okBtn.disabled = true;
+          try {
+            await state.confirmCallback();
+            closeModal("confirmModal");
+          } catch (err) {
+            showToast(err.message || "Gagal memproses tindakan.", "error");
+          } finally {
+            okBtn.disabled = false;
+            state.confirmCallback = null;
+          }
+        });
+
+        // Modal close buttons, backdrop click, and Escape key
+        document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+          btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+        });
+        document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+          backdrop.addEventListener("click", (e) => {
+            if (e.target === backdrop) closeModal(backdrop.id);
+          });
+        });
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            const openModals = document.querySelectorAll(".modal-backdrop:not([hidden])");
+            if (openModals.length) closeModal(openModals[openModals.length - 1].id);
+          }
+        });
+      }
+
+      // Jalankan inisialisasi saat DOM siap
+      document.addEventListener("DOMContentLoaded", () => {
+        initEvents();
+        initBeforeAfter();
+        loadCatalog(false);
+      });
+    })();
+  </script>
+</body>
+</html>
