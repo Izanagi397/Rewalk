@@ -13,6 +13,23 @@
 </head>
 <body>
 
+  <!-- Bar Jam Operasional & Status Buka/Tutup Live (Bagian Atas) -->
+  <div class="hours-topbar" id="hoursTopbar" aria-label="Status dan jam operasional Rewalk">
+    <div class="container hours-topbar-inner">
+      <div class="hours-status-wrap">
+        <span id="topStatusPill" class="store-status-pill is-open">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="topStatusText">Buka Sekarang</span>
+        </span>
+        <span id="topTodayHours">Memuat jadwal operasional...</span>
+      </div>
+      <div class="hours-topbar-meta">
+        <span id="topPickupHours">Pickup–Delivery: 10.00 – 17.00 WIB</span>
+        <span id="topHoursNote" class="hours-topbar-note" hidden></span>
+      </div>
+    </div>
+  </div>
+
   <!-- Bar Informasi Mode Demo (otomatis tersembunyi jika APPS_SCRIPT_URL sudah terhubung) -->
   <div id="demoBar" class="demo-bar" hidden>
     <div class="container demo-bar-inner">
@@ -55,6 +72,7 @@
         <a href="#katalog" class="nav-link">Katalog</a>
         <a href="#layanan" class="nav-link">Cuci Sepatu</a>
         <a href="#booking" class="nav-link">Booking</a>
+        <a href="#ulasan" class="nav-link">Ulasan</a>
         <a href="#faq" class="nav-link">FAQ</a>
         <a href="#booking" class="btn btn-primary btn-sm nav-cta">Booking Cuci</a>
       </nav>
@@ -511,10 +529,10 @@
 
         <div class="promo-grid">
           <article class="promo-card promo-card-highlight">
-            <span class="badge badge-cyan">Kartu Loyalitas Rewalk</span>
+            <span class="badge badge-cyan">Kartu Loyalitas Fisik</span>
             <h3>Gratis 1x Fast Clean Setelah 5x Cuci</h3>
-            <p>Kumpulkan stempel digital atau kartu loyalitas setiap transaksi cuci sepatu (paket apa saja). Cuci ke-6 langsung dapat Fast Clean gratis!</p>
-            <div class="loyalty-stamps" aria-label="Ilustrasi 5 stempel cuci dan 1 gratis Fast Clean">
+            <p>Pelanggan mendapat <strong>kartu stempel fisik resmi Rewalk</strong> saat transaksi cuci pertama (diberikan di workshop atau ikut diantar kurir Pickup-Delivery). Tunjukkan kartu fisik saat cuci — kumpulkan 5 stempel untuk gratis 1x Fast Clean di cuci ke-6!</p>
+            <div class="loyalty-stamps" aria-label="Ilustrasi kartu fisik 5 stempel cuci dan 1 gratis Fast Clean">
               <span class="stamp">1</span>
               <span class="stamp">2</span>
               <span class="stamp">3</span>
@@ -522,6 +540,7 @@
               <span class="stamp">5</span>
               <span class="stamp is-free">FREE</span>
             </div>
+            <p style="margin-top: 10px; font-size: 0.76rem; color: #67e8f9;">★ Kartu fisik resmi — tanpa perlu bikin akun atau login.</p>
           </article>
 
           <article class="promo-card">
@@ -575,6 +594,94 @@
         </div>
       </div>
     </section>
+    <!-- ====================================================================
+         RATING, ULASAN & KRITIK SARAN (TERHUBUNG KE GOOGLE SHEETS)
+         ==================================================================== -->
+    <section class="section section-alt" id="ulasan">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Suara Pelanggan</span>
+          <h2 class="section-title">Rating &amp; Kritik Saran</h2>
+          <p class="section-subtitle">
+            Bagikan pengalaman belanja sepatu atau cuci sepatu di Rewalk. Setiap ulasan, kritik, dan saran langsung tercatat ke Google Sheets kami untuk meningkatkan kualitas layanan.
+          </p>
+        </div>
+
+        <div class="feedback-grid">
+          <!-- Form Kirim Rating & Kritik Saran -->
+          <div class="panel-card">
+            <h3>Tulis Rating &amp; Kritik Saran</h3>
+            <p class="panel-sub">Tanpa perlu login — cukup pilih bintang dan tuliskan masukan Anda.</p>
+
+            <form id="feedbackForm" class="form-grid" novalidate>
+              <div class="field">
+                <label>Penilaian Anda *</label>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                  <div class="star-picker" id="fbStarPicker" role="radiogroup" aria-label="Pilih rating bintang 1 sampai 5">
+                    <button type="button" class="star-btn is-filled" data-star="1" aria-label="1 bintang">&#9733;</button>
+                    <button type="button" class="star-btn is-filled" data-star="2" aria-label="2 bintang">&#9733;</button>
+                    <button type="button" class="star-btn is-filled" data-star="3" aria-label="3 bintang">&#9733;</button>
+                    <button type="button" class="star-btn is-filled" data-star="4" aria-label="4 bintang">&#9733;</button>
+                    <button type="button" class="star-btn is-filled" data-star="5" aria-label="5 bintang">&#9733;</button>
+                  </div>
+                  <span id="fbRatingLabel" style="font-size: 0.86rem; font-weight: 700; color: var(--navy);">5/5 — Sangat Puas</span>
+                </div>
+              </div>
+
+              <div class="form-grid two-col">
+                <div class="field">
+                  <label for="fbNama">Nama (boleh nama panggilan) *</label>
+                  <input type="text" id="fbNama" class="input" required maxlength="60" placeholder="Contoh: Dimas / Anonim">
+                </div>
+                <div class="field">
+                  <label for="fbKategori">Kategori *</label>
+                  <select id="fbKategori" class="select" required>
+                    <option value="Layanan Cuci Sepatu">Layanan Cuci Sepatu</option>
+                    <option value="Pembelian Sepatu">Pembelian Sepatu</option>
+                    <option value="Pickup-Delivery">Pickup-Delivery</option>
+                    <option value="Kritik & Saran Umum">Kritik &amp; Saran Umum</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="fbPesan">Ulasan / Kritik &amp; Saran *</label>
+                <textarea id="fbPesan" class="textarea" required maxlength="500" placeholder="Ceritakan hasil cuci sepatu, kondisi sepatu yang dibeli, atau saran perbaikan untuk Rewalk..."></textarea>
+              </div>
+
+              <div id="fbError" class="alert-inline is-error" hidden></div>
+              <div id="fbSuccess" class="alert-inline is-info" hidden></div>
+
+              <button type="submit" id="fbSubmitBtn" class="btn btn-navy btn-block">
+                Kirim Rating &amp; Saran
+              </button>
+            </form>
+          </div>
+
+          <!-- Ringkasan & Daftar Ulasan Pelanggan -->
+          <div class="panel-card">
+            <div class="rating-summary-bar">
+              <div>
+                <span style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: #67e8f9; font-weight: 700;">Rating Pelanggan Rewalk</span>
+                <div class="rating-big-score">
+                  <span class="rating-big-num" id="avgRatingNum">0.0</span>
+                  <span style="color: #cbd5e1; font-size: 0.9rem;">/ 5.0</span>
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <div class="rating-stars-display" id="avgRatingStars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span id="avgRatingCount" style="font-size: 0.8rem; color: #cbd5e1;">Belum ada ulasan</span>
+              </div>
+            </div>
+
+            <div id="reviewList" class="review-list" aria-live="polite">
+              <div class="empty-state" style="padding: 24px 14px;">Memuat ulasan pelanggan...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ======================================================================
@@ -608,7 +715,13 @@
 
         <div>
           <h4 class="footer-title">Jam Operasional</h4>
-          <ul class="footer-links">
+          <div id="footerStatusWrap" style="margin-bottom: 10px;">
+            <span id="footerStatusPill" class="store-status-pill is-open">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="footerStatusText">Buka Sekarang</span>
+            </span>
+          </div>
+          <ul class="footer-links" id="footerHoursList">
             <li>Senin – Jumat: 09.00 – 20.00 WIB</li>
             <li>Sabtu: 09.00 – 21.00 WIB</li>
             <li>Minggu: 10.00 – 18.00 WIB</li>
@@ -749,6 +862,8 @@
           <button type="button" class="admin-tab-btn is-active" data-admin-tab="stock">Kelola Stok Sepatu</button>
           <button type="button" class="admin-tab-btn" data-admin-tab="add">+ Tambah Stok Baru</button>
           <button type="button" class="admin-tab-btn" data-admin-tab="queue">Antrean Cuci</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="hours">Jam Operasional</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="feedback">Rating &amp; Saran</button>
         </div>
 
         <!-- TAB 1: KELOLA STOK -->
@@ -842,6 +957,61 @@
           </div>
           <div id="adminQueueList" class="queue-list"></div>
         </div>
+
+        <!-- TAB 4: PENGATURAN JAM OPERASIONAL -->
+        <div class="admin-pane" id="adminPaneHours" hidden>
+          <form id="hoursSettingsForm" class="form-grid">
+            <div class="info-note" style="margin-top: 0;">
+              <strong>Pratinjau Status Saat Ini:</strong>
+              <span id="hoursPreviewText">-</span>
+            </div>
+
+            <div class="field">
+              <label for="hoursModeSelect">Mode Buka / Tutup Toko</label>
+              <select id="hoursModeSelect" class="select">
+                <option value="auto">Otomatis — Mengikuti Jadwal Hari &amp; Jam WIB di Bawah</option>
+                <option value="manual_open">Manual — Paksa Tampil BUKA SEKARANG</option>
+                <option value="manual_closed">Manual — Paksa Tampil SEDANG TUTUP (Libur Sementara)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Jadwal Buka &amp; Tutup Per Hari (WIB)</label>
+              <div id="hoursScheduleRows" class="schedule-rows"></div>
+            </div>
+
+            <div class="form-grid two-col">
+              <div class="field">
+                <label for="hoursPickupOpen">Jam Mulai Pickup-Delivery</label>
+                <input type="time" id="hoursPickupOpen" class="input" value="10:00">
+              </div>
+              <div class="field">
+                <label for="hoursPickupClose">Jam Selesai Pickup-Delivery</label>
+                <input type="time" id="hoursPickupClose" class="input" value="17:00">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="hoursNoteInput">Catatan / Pengumuman Tambahan (Opsional)</label>
+              <input type="text" id="hoursNoteInput" class="input" maxlength="120" placeholder="Contoh: Tutup sementara libur tanggal merah / Buka lebih awal hari ini">
+            </div>
+
+            <div id="hoursError" class="alert-inline is-error" hidden></div>
+
+            <button type="submit" id="saveHoursBtn" class="btn btn-navy btn-block">
+              Simpan Pengaturan Jam Operasional
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB 5: RATING & KRITIK SARAN -->
+        <div class="admin-pane" id="adminPaneFeedback" hidden>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+            <span style="font-size: 0.86rem; color: var(--text-muted);">Seluruh rating, ulasan, dan kritik saran pelanggan yang tersimpan di tab "Rating &amp; Saran".</span>
+            <button type="button" id="adminReloadFeedbackBtn" class="btn btn-outline btn-sm">Muat Ulang Ulasan</button>
+          </div>
+          <div id="adminFeedbackList" class="queue-list"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -917,6 +1087,40 @@
         "Tapak Bawah"
       ];
 
+      const DAYS_ORDER = [
+        { key: "senin", label: "Senin", en: "Mon" },
+        { key: "selasa", label: "Selasa", en: "Tue" },
+        { key: "rabu", label: "Rabu", en: "Wed" },
+        { key: "kamis", label: "Kamis", en: "Thu" },
+        { key: "jumat", label: "Jumat", en: "Fri" },
+        { key: "sabtu", label: "Sabtu", en: "Sat" },
+        { key: "minggu", label: "Minggu", en: "Sun" }
+      ];
+
+      const DEFAULT_STORE_SETTINGS = {
+        mode: "auto", // "auto" | "manual_open" | "manual_closed"
+        pickup_open: "10:00",
+        pickup_close: "17:00",
+        note: "",
+        schedule: {
+          senin: { enabled: true, open: "09:00", close: "20:00" },
+          selasa: { enabled: true, open: "09:00", close: "20:00" },
+          rabu: { enabled: true, open: "09:00", close: "20:00" },
+          kamis: { enabled: true, open: "09:00", close: "20:00" },
+          jumat: { enabled: true, open: "09:00", close: "20:00" },
+          sabtu: { enabled: true, open: "09:00", close: "21:00" },
+          minggu: { enabled: true, open: "10:00", close: "18:00" }
+        }
+      };
+
+      const RATING_LABELS = {
+        1: "1/5 — Perlu Perbaikan",
+        2: "2/5 — Kurang Puas",
+        3: "3/5 — Cukup Baik",
+        4: "4/5 — Puas",
+        5: "5/5 — Sangat Puas"
+      };
+
       /* ====================================================================
          2. STATE APLIKASI
          ==================================================================== */
@@ -939,6 +1143,9 @@
         editSlots: [null, null, null, null, null],
         editRemovedUrls: [],
         queueItems: [],
+        storeSettings: JSON.parse(JSON.stringify(DEFAULT_STORE_SETTINGS)),
+        feedbackList: [],
+        selectedRating: 5,
         confirmCallback: null
       };
 
@@ -958,6 +1165,26 @@
       function formatRupiah(value) {
         const num = Number(value) || 0;
         return "Rp " + num.toLocaleString("id-ID");
+      }
+
+      function formatSkorKondisi(val) {
+        const s = String(val ?? "").trim();
+        if (!s) return "-";
+        // Tangani nilai seperti "9/10" yang otomatis diubah jadi tanggal ISO oleh Google Sheets
+        if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(s)) {
+          const dt = new Date(s);
+          if (!isNaN(dt.getTime())) {
+            const parts = new Intl.DateTimeFormat("en-GB", {
+              timeZone: "Asia/Jakarta",
+              day: "numeric",
+              month: "numeric"
+            }).formatToParts(dt);
+            const m = {};
+            parts.forEach((p) => (m[p.type] = p.value));
+            if (m.day && m.month) return `${m.day}/${m.month}`;
+          }
+        }
+        return s;
       }
 
       function escapeHtml(str) {
@@ -1479,7 +1706,7 @@
                   <h3 class="product-title">${escapeHtml(p.nama)}</h3>
                   <div class="product-specs">
                     <span class="spec-pill">Size EU ${escapeHtml(p.ukuran || "-")}</span>
-                    <span class="spec-pill">Skor ${escapeHtml(p.skor_kondisi || "-")}</span>
+                    <span class="spec-pill">Skor ${escapeHtml(formatSkorKondisi(p.skor_kondisi))}</span>
                   </div>
                   <div class="product-footer">
                     <span class="product-price">${formatRupiah(p.harga)}</span>
@@ -1530,7 +1757,7 @@
         $("detailPrice").textContent = formatRupiah(product.harga);
         $("detailCode").textContent = product.kode_barang || "-";
         $("detailSize").textContent = `EU ${product.ukuran || "-"}`;
-        $("detailScore").textContent = product.skor_kondisi || "-";
+        $("detailScore").textContent = formatSkorKondisi(product.skor_kondisi);
         $("detailStatus").textContent = isSold ? "Terjual (Arsip)" : "Tersedia";
         $("detailNotes").textContent =
           product.catatan || "Lolos legit check tim Rewalk serta sudah melalui pembersihan & sterilisasi antibakteri.";
@@ -2372,6 +2599,425 @@
         });
       }
 
+      /* ====================================================================
+         10B. JAM OPERASIONAL DINAMIS (ATAS & BAWAH + PENGATURAN ADMIN)
+         ==================================================================== */
+      function normalizeSettings(raw) {
+        const merged = JSON.parse(JSON.stringify(DEFAULT_STORE_SETTINGS));
+        if (!raw || typeof raw !== "object") return merged;
+        if (["auto", "manual_open", "manual_closed"].includes(raw.mode)) merged.mode = raw.mode;
+        if (raw.pickup_open) merged.pickup_open = String(raw.pickup_open);
+        if (raw.pickup_close) merged.pickup_close = String(raw.pickup_close);
+        if (typeof raw.note === "string") merged.note = raw.note;
+        if (raw.schedule && typeof raw.schedule === "object") {
+          DAYS_ORDER.forEach(({ key }) => {
+            if (raw.schedule[key]) {
+              merged.schedule[key] = {
+                enabled: Boolean(raw.schedule[key].enabled),
+                open: String(raw.schedule[key].open || merged.schedule[key].open),
+                close: String(raw.schedule[key].close || merged.schedule[key].close)
+              };
+            }
+          });
+        }
+        return merged;
+      }
+
+      function getNowWibParts() {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Jakarta",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(new Date());
+        const map = {};
+        parts.forEach((p) => (map[p.type] = p.value));
+        const dayObj = DAYS_ORDER.find((d) => d.en === map.weekday) || DAYS_ORDER[0];
+        const hour = Number(map.hour) % 24;
+        const minute = Number(map.minute) || 0;
+        return { dayObj, minutesNow: hour * 60 + minute };
+      }
+
+      function timeToMinutes(hhmm) {
+        const [h, m] = String(hhmm || "00:00").split(":").map(Number);
+        return (h || 0) * 60 + (m || 0);
+      }
+
+      function formatWibTime(hhmm) {
+        return String(hhmm || "00:00").replace(":", ".");
+      }
+
+      function computeStoreOpenStatus(settings) {
+        const { dayObj, minutesNow } = getNowWibParts();
+        const todaySched = settings.schedule[dayObj.key] || { enabled: false, open: "09:00", close: "20:00" };
+        const todayLabel = todaySched.enabled
+          ? `${dayObj.label}: ${formatWibTime(todaySched.open)} – ${formatWibTime(todaySched.close)} WIB`
+          : `${dayObj.label}: Libur / Tutup`;
+
+        if (settings.mode === "manual_open") {
+          return { isOpen: true, badgeText: "Buka Sekarang (Manual)", todayLabel };
+        }
+        if (settings.mode === "manual_closed") {
+          return { isOpen: false, badgeText: "Sedang Tutup (Manual)", todayLabel };
+        }
+
+        if (!todaySched.enabled) {
+          return { isOpen: false, badgeText: "Tutup Hari Ini", todayLabel };
+        }
+        const openMin = timeToMinutes(todaySched.open);
+        const closeMin = timeToMinutes(todaySched.close);
+        const isOpen = minutesNow >= openMin && minutesNow < closeMin;
+        return {
+          isOpen,
+          badgeText: isOpen ? "Buka Sekarang" : "Sedang Tutup",
+          todayLabel
+        };
+      }
+
+      function buildGroupedScheduleLines(settings) {
+        const groups = [];
+        DAYS_ORDER.forEach((d) => {
+          const s = settings.schedule[d.key];
+          const val = s && s.enabled ? `${formatWibTime(s.open)} – ${formatWibTime(s.close)} WIB` : "Tutup / Libur";
+          const last = groups[groups.length - 1];
+          if (last && last.val === val) {
+            last.end = d.label;
+          } else {
+            groups.push({ start: d.label, end: d.label, val });
+          }
+        });
+        return groups.map((g) => (g.start === g.end ? `${g.start}: ${g.val}` : `${g.start} – ${g.end}: ${g.val}`));
+      }
+
+      function renderOperationalHours() {
+        const s = state.storeSettings;
+        const status = computeStoreOpenStatus(s);
+
+        // Bar Atas
+        const topPill = $("topStatusPill");
+        topPill.className = `store-status-pill ${status.isOpen ? "is-open" : "is-closed"}`;
+        $("topStatusText").textContent = status.badgeText;
+        $("topTodayHours").textContent = `Hari ini (${status.todayLabel})`;
+        $("topPickupHours").textContent = `Pickup–Delivery: ${formatWibTime(s.pickup_open)} – ${formatWibTime(s.pickup_close)} WIB`;
+
+        const noteEl = $("topHoursNote");
+        if (s.note && s.note.trim()) {
+          noteEl.textContent = `• ${s.note.trim()}`;
+          noteEl.hidden = false;
+        } else {
+          noteEl.hidden = true;
+        }
+
+        // Bar Bawah (Footer)
+        const footerPill = $("footerStatusPill");
+        footerPill.className = `store-status-pill ${status.isOpen ? "is-open" : "is-closed"}`;
+        $("footerStatusText").textContent = status.badgeText;
+
+        const lines = buildGroupedScheduleLines(s);
+        const pickupLine = `<li style="color: #67e8f9;">Pickup–Delivery: ${formatWibTime(s.pickup_open)} – ${formatWibTime(s.pickup_close)} WIB</li>`;
+        const noteLine = s.note && s.note.trim()
+          ? `<li style="color: #fde68a; font-weight: 600;">Info: ${escapeHtml(s.note.trim())}</li>`
+          : "";
+        $("footerHoursList").innerHTML = lines.map((l) => `<li>${escapeHtml(l)}</li>`).join("") + pickupLine + noteLine;
+      }
+
+      async function loadStoreSettings() {
+        renderOperationalHours();
+        if (!isConfiguredUrl()) return;
+        try {
+          const res = await apiGet({ action: "getSettings" });
+          if (res && res.ok && res.settings) {
+            state.storeSettings = normalizeSettings(res.settings);
+            renderOperationalHours();
+          }
+        } catch {
+          // Gunakan jadwal default jika endpoint settings belum di-update di Apps Script
+        }
+      }
+
+      function readHoursFormIntoSettings() {
+        const next = normalizeSettings(state.storeSettings);
+        next.mode = $("hoursModeSelect").value;
+        next.pickup_open = $("hoursPickupOpen").value || "10:00";
+        next.pickup_close = $("hoursPickupClose").value || "17:00";
+        next.note = $("hoursNoteInput").value.trim();
+
+        DAYS_ORDER.forEach(({ key }) => {
+          const chk = document.querySelector(`[data-day-enabled="${key}"]`);
+          const openEl = document.querySelector(`[data-day-open="${key}"]`);
+          const closeEl = document.querySelector(`[data-day-close="${key}"]`);
+          if (chk && openEl && closeEl) {
+            next.schedule[key] = {
+              enabled: chk.checked,
+              open: openEl.value || "09:00",
+              close: closeEl.value || "20:00"
+            };
+          }
+        });
+        return next;
+      }
+
+      function updateAdminHoursPreview() {
+        const draft = readHoursFormIntoSettings();
+        const st = computeStoreOpenStatus(draft);
+        $("hoursPreviewText").textContent = `${st.badgeText} — ${st.todayLabel}`;
+      }
+
+      function renderAdminHoursEditor() {
+        const s = state.storeSettings;
+        $("hoursModeSelect").value = s.mode || "auto";
+        $("hoursPickupOpen").value = s.pickup_open || "10:00";
+        $("hoursPickupClose").value = s.pickup_close || "17:00";
+        $("hoursNoteInput").value = s.note || "";
+        $("hoursError").hidden = true;
+
+        $("hoursScheduleRows").innerHTML = DAYS_ORDER.map(({ key, label }) => {
+          const d = s.schedule[key] || { enabled: true, open: "09:00", close: "20:00" };
+          return `
+            <div class="schedule-row">
+              <span class="schedule-day-name">${label}</span>
+              <label class="schedule-toggle">
+                <input type="checkbox" data-day-enabled="${key}" ${d.enabled ? "checked" : ""}>
+                <span>${d.enabled ? "Buka" : "Libur"}</span>
+              </label>
+              <input type="time" class="input" data-day-open="${key}" value="${escapeHtml(d.open)}" ${d.enabled ? "" : "disabled"} aria-label="Jam buka ${label}">
+              <span class="schedule-sep" style="text-align: center; color: var(--text-soft);">s/d</span>
+              <input type="time" class="input" data-day-close="${key}" value="${escapeHtml(d.close)}" ${d.enabled ? "" : "disabled"} aria-label="Jam tutup ${label}">
+            </div>`;
+        }).join("");
+
+        $("hoursScheduleRows").querySelectorAll("[data-day-enabled]").forEach((chk) => {
+          chk.addEventListener("change", () => {
+            const key = chk.dataset.dayEnabled;
+            chk.nextElementSibling.textContent = chk.checked ? "Buka" : "Libur";
+            document.querySelector(`[data-day-open="${key}"]`).disabled = !chk.checked;
+            document.querySelector(`[data-day-close="${key}"]`).disabled = !chk.checked;
+            updateAdminHoursPreview();
+          });
+        });
+
+        $("hoursScheduleRows").querySelectorAll('input[type="time"]').forEach((el) => {
+          el.addEventListener("change", updateAdminHoursPreview);
+        });
+
+        updateAdminHoursPreview();
+      }
+
+      async function handleSaveStoreSettings(e) {
+        e.preventDefault();
+        const errBox = $("hoursError");
+        errBox.hidden = true;
+        const newSettings = readHoursFormIntoSettings();
+        const btn = $("saveHoursBtn");
+        btn.disabled = true;
+        btn.textContent = "Menyimpan pengaturan...";
+
+        try {
+          if (isConfiguredUrl()) {
+            const res = await apiPost({
+              action: "updateSettings",
+              pin: state.adminPin,
+              settings: newSettings
+            });
+            if (!res || !res.ok) {
+              throw new Error((res && res.error) || "Gagal menyimpan jam operasional. Pastikan Kode.gs sudah diperbarui.");
+            }
+          }
+          state.storeSettings = newSettings;
+          renderOperationalHours();
+          updateAdminHoursPreview();
+          showToast("Pengaturan jam operasional berhasil disimpan!", "success");
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Simpan Pengaturan Jam Operasional";
+        }
+      }
+
+      /* ====================================================================
+         10C. RATING, ULASAN & KRITIK SARAN (GOOGLE SHEETS)
+         ==================================================================== */
+      function setStarSelection(rating) {
+        state.selectedRating = Math.max(1, Math.min(5, Number(rating) || 5));
+        $("fbStarPicker").querySelectorAll("[data-star]").forEach((btn) => {
+          btn.classList.toggle("is-filled", Number(btn.dataset.star) <= state.selectedRating);
+        });
+        $("fbRatingLabel").textContent = RATING_LABELS[state.selectedRating] || `${state.selectedRating}/5`;
+      }
+
+      function starsString(rating) {
+        const r = Math.max(1, Math.min(5, Math.round(Number(rating) || 5)));
+        return "★".repeat(r) + "☆".repeat(5 - r);
+      }
+
+      function renderFeedbackSection() {
+        const list = state.feedbackList || [];
+        const container = $("reviewList");
+
+        if (!list.length) {
+          $("avgRatingNum").textContent = "5.0";
+          $("avgRatingStars").textContent = "★★★★★";
+          $("avgRatingCount").textContent = "Jadilah yang pertama memberi ulasan!";
+          container.innerHTML = `<div class="empty-state" style="padding: 24px 14px;">Belum ada ulasan. Tulis rating atau kritik saran pertama Anda di formulir sebelah!</div>`;
+          return;
+        }
+
+        const total = list.length;
+        const avg = list.reduce((sum, item) => sum + (Number(item.rating) || 5), 0) / total;
+        $("avgRatingNum").textContent = avg.toFixed(1);
+        $("avgRatingStars").textContent = starsString(Math.round(avg));
+        $("avgRatingCount").textContent = `Berdasarkan ${total} ulasan & masukan`;
+
+        container.innerHTML = list
+          .map(
+            (item) => `
+          <article class="review-card">
+            <div class="review-card-head">
+              <span class="review-author">${escapeHtml(item.nama || "Pelanggan Rewalk")}</span>
+              <span class="review-stars" aria-label="Rating ${escapeHtml(item.rating)} dari 5">${starsString(item.rating)}</span>
+            </div>
+            <div class="review-meta">
+              <span class="badge badge-baru">${escapeHtml(item.kategori || "Umum")}</span>
+              <span>${escapeHtml(item.created_at || "")}</span>
+            </div>
+            <p class="review-text">${escapeHtml(item.pesan || "")}</p>
+          </article>`
+          )
+          .join("");
+      }
+
+      function renderAdminFeedbackList() {
+        const listEl = $("adminFeedbackList");
+        const list = state.feedbackList || [];
+        if (!list.length) {
+          listEl.innerHTML = `<div class="empty-state">Belum ada rating atau kritik saran masuk.</div>`;
+          return;
+        }
+        listEl.innerHTML = list
+          .map(
+            (item) => `
+          <div class="queue-item">
+            <div style="flex: 1 1 300px;">
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <strong style="color: var(--navy);">${escapeHtml(item.nama)}</strong>
+                <span style="color: #f59e0b; font-weight: 800;">${starsString(item.rating)} (${escapeHtml(item.rating)}/5)</span>
+                <span class="badge badge-baru">${escapeHtml(item.kategori)}</span>
+                <span style="font-size: 0.75rem; color: var(--text-soft);">${escapeHtml(item.created_at || "")}</span>
+              </div>
+              <p style="margin: 6px 0 0; font-size: 0.85rem; color: var(--text-muted);">${escapeHtml(item.pesan)}</p>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" data-admin-del-fb="${escapeHtml(item.id)}">Hapus</button>
+          </div>`
+          )
+          .join("");
+      }
+
+      async function loadFeedback() {
+        if (!isConfiguredUrl()) {
+          renderFeedbackSection();
+          return;
+        }
+        try {
+          const res = await apiGet({ action: "getFeedback" });
+          if (res && res.ok && Array.isArray(res.items)) {
+            state.feedbackList = res.items;
+          }
+        } catch {
+          // Abaikan jika tab Rating & Saran belum di-update di Apps Script
+        }
+        renderFeedbackSection();
+        if (state.adminAuthenticated) renderAdminFeedbackList();
+      }
+
+      async function handleFeedbackSubmit(e) {
+        e.preventDefault();
+        const errBox = $("fbError");
+        const okBox = $("fbSuccess");
+        errBox.hidden = true;
+        okBox.hidden = true;
+
+        const nama = $("fbNama").value.trim();
+        const kategori = $("fbKategori").value;
+        const pesan = $("fbPesan").value.trim();
+        const rating = state.selectedRating;
+
+        if (!nama || !pesan) {
+          errBox.textContent = "Harap isi Nama dan pesan Ulasan / Kritik & Saran Anda.";
+          errBox.hidden = false;
+          return;
+        }
+
+        const btn = $("fbSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Mengirim ulasan...";
+
+        try {
+          if (isConfiguredUrl()) {
+            const res = await apiPost({
+              action: "createFeedback",
+              nama,
+              rating,
+              kategori,
+              pesan
+            });
+            if (!res || !res.ok) {
+              throw new Error((res && res.error) || "Gagal mengirim ulasan. Pastikan Kode.gs sudah diperbarui.");
+            }
+            await loadFeedback();
+          } else {
+            state.feedbackList.unshift({
+              id: generateClientCode("FB"),
+              nama,
+              rating,
+              kategori,
+              pesan,
+              created_at: new Date().toLocaleString("id-ID")
+            });
+            renderFeedbackSection();
+          }
+
+          $("feedbackForm").reset();
+          setStarSelection(5);
+          okBox.textContent = "Terima kasih! Rating dan masukan Anda sudah tersimpan ke Google Sheets Rewalk.";
+          okBox.hidden = false;
+          showToast("Rating & kritik saran berhasil dikirim!", "success");
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Kirim Rating & Saran";
+        }
+      }
+
+      function confirmDeleteFeedback(fbId) {
+        openConfirmDialog({
+          title: "Hapus Ulasan / Saran?",
+          message: `Hapus ulasan dengan ID "${fbId}" secara permanen dari Google Sheets?`,
+          okText: "Ya, Hapus",
+          okClass: "btn-danger",
+          onConfirm: async () => {
+            if (isConfiguredUrl()) {
+              const res = await apiPost({
+                action: "deleteFeedback",
+                pin: state.adminPin,
+                id: fbId
+              });
+              if (!res || !res.ok) throw new Error((res && res.error) || "Gagal menghapus ulasan.");
+              await loadFeedback();
+            } else {
+              state.feedbackList = state.feedbackList.filter((i) => i.id !== fbId);
+              renderFeedbackSection();
+              renderAdminFeedbackList();
+            }
+            showToast("Ulasan berhasil dihapus.", "success");
+          }
+        });
+      }
+
       function switchAdminTab(tabName) {
         document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
           btn.classList.toggle("is-active", btn.dataset.adminTab === tabName);
@@ -2379,7 +3025,11 @@
         $("adminPaneStock").hidden = tabName !== "stock";
         $("adminPaneAdd").hidden = tabName !== "add";
         $("adminPaneQueue").hidden = tabName !== "queue";
+        $("adminPaneHours").hidden = tabName !== "hours";
+        $("adminPaneFeedback").hidden = tabName !== "feedback";
         if (tabName === "queue") loadAdminQueue();
+        if (tabName === "hours") renderAdminHoursEditor();
+        if (tabName === "feedback") loadFeedback();
       }
 
       /* ====================================================================
@@ -2473,9 +3123,21 @@
           });
         });
 
-        // Booking & Track forms
+        // Booking, Track & Feedback forms
         $("bookingForm").addEventListener("submit", handleBookingSubmit);
         $("trackForm").addEventListener("submit", handleTrackOrder);
+        $("feedbackForm").addEventListener("submit", handleFeedbackSubmit);
+        $("fbStarPicker").addEventListener("click", (e) => {
+          const starBtn = e.target.closest("[data-star]");
+          if (starBtn) setStarSelection(Number(starBtn.dataset.star));
+        });
+        $("hoursSettingsForm").addEventListener("submit", handleSaveStoreSettings);
+        $("hoursModeSelect").addEventListener("change", updateAdminHoursPreview);
+        $("adminReloadFeedbackBtn").addEventListener("click", loadFeedback);
+        $("adminFeedbackList").addEventListener("click", (e) => {
+          const delBtn = e.target.closest("[data-admin-del-fb]");
+          if (delBtn) confirmDeleteFeedback(delBtn.dataset.adminDelFb);
+        });
         $("copyNotaBtn").addEventListener("click", async () => {
           const code = $("notaCodeText").textContent;
           try {
@@ -2589,7 +3251,11 @@
       document.addEventListener("DOMContentLoaded", () => {
         initEvents();
         initBeforeAfter();
+        renderOperationalHours();
         loadCatalog(false);
+        loadStoreSettings();
+        loadFeedback();
+        setInterval(renderOperationalHours, 60000);
       });
     })();
   </script>
